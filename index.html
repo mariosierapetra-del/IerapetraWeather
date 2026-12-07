@@ -235,42 +235,41 @@ async function load() {
   }
 }
 
-// ---------- ΤΩΡΑ ----------
-// Οι πηγές δοκιμάζονται με τη σειρά. Όταν αποκτήσεις σταθμό, γράφουμε μια συνάρτηση
-// σαν την fetchOpenMeteoNow και τη βάζουμε ΠΡΩΤΗ στη λίστα NOW_SOURCES.
-async function fetchOpenMeteoNow() {
-  const u = "https://api.open-meteo.com/v1/forecast"
-    + `?latitude=${LAT}&longitude=${LON}`
-    + "&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
-    + "&timezone=Europe%2FAthens";
-  const res = await fetch(u);
-  if (!res.ok) throw new Error("HTTP " + res.status);
-  const c = (await res.json()).current;
-  return { source: "Εκτίμηση μοντέλου (Open-Meteo), όχι μέτρηση σταθμού", time: c.time,
-    temp: c.temperature_2m, humidity: c.relative_humidity_2m, wind: c.wind_speed_10m,
-    gust: c.wind_gusts_10m, dir: c.wind_direction_10m, rain: c.precipitation };
-}
-const NOW_SOURCES = [fetchOpenMeteoNow];
-
+// ---------- ΤΩΡΑ: πραγματικές μετρήσεις ΕΑΑ ----------
 async function loadNow() {
   const box = document.getElementById("now");
-  for (const getSource of NOW_SOURCES) {
-    try {
-      const n = await getSource();
-      const when = new Date(n.time).toLocaleTimeString("el-GR", { hour: "2-digit", minute: "2-digit" });
-      box.innerHTML = `
-        <div class="now">
-          <h2>Τώρα στην Ιεράπετρα</h2>
-          <div class="big">${Math.round(n.temp)}°</div>
-          <div class="row">Υγρασία ${n.humidity}%, βροχή ${n.rain} mm</div>
-          <div class="row">Άνεμος ${windText(n.dir)}${Math.round(n.wind)} km/h, ριπές ${Math.round(n.gust)} km/h</div>
-          <div class="src">${n.source} · ${when}</div>
-        </div>`;
-      return;
-    } catch (e) { /* επόμενη πηγή */ }
+  try {
+    const res = await fetch("station_now.json", {cache:"no-cache"});
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const n = await res.json();
+    const keys = ["temp","humidity","wind","gust","rain","pressure","tmin","tmax"];
+    if (!keys.every(k => Number.isFinite(n[k]))) throw new Error("Invalid observation");
+    const dt = new Date(n.time);
+    if (!Number.isFinite(dt.getTime())) throw new Error("Invalid timestamp");
+    const when = dt.toLocaleString("el-GR", {timeZone:"Europe/Athens",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+    const stale = Date.now() - dt.getTime() > 30 * 60000;
+    const direction = String(n.direction).replace(/[^NSEW]/g,"").replace(/N/g,"Β").replace(/S/g,"Ν").replace(/E/g,"Α").replace(/W/g,"Δ");
+    box.innerHTML = `
+      <div class="now">
+        <h2>Τώρα στην Ιεράπετρα</h2>
+        <div class="big">${n.temp.toLocaleString("el-GR")}°C</div>
+        <div class="row">Υγρασία ${n.humidity}%, υετός ημέρας ${n.rain} mm</div>
+        <div class="row">Άνεμος ${direction} ${n.wind} km/h, μέγιστη ριπή ημέρας ${n.gust} km/h</div>
+        <div class="row">Ελάχιστη / Μέγιστη: ${n.tmin}° / ${n.tmax}°</div>
+        <div class="row">Πίεση ${n.pressure} hPa</div>
+        <div class="src"><a href="https://penteli.meteo.gr/stations/ierapetra/">Εθνικό Αστεροσκοπείο Αθηνών</a> · ${when}${stale ? " · Παλαιότερη μέτρηση" : ""}</div>
+      </div>`;
+  } catch (e) {
+    if (!box.querySelector(".now")) box.textContent = "Οι μετρήσεις του σταθμού ΕΑΑ δεν είναι διαθέσιμες.";
+    else if (!box.querySelector(".station-error")) {
+      const msg = document.createElement("div");
+      msg.className = "src station-error";
+      msg.textContent = "Αδυναμία ανανέωσης — τελευταία διαθέσιμη μέτρηση.";
+      box.appendChild(msg);
+    }
   }
-  box.innerHTML = `<p class="err">Δεν φόρτωσαν οι τρέχουσες συνθήκες.</p>`;
 }
+setInterval(loadNow, 10 * 60 * 1000);
 
 load();
 loadNow();
