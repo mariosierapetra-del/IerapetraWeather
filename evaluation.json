@@ -1,0 +1,82 @@
+{
+  "temperature": {
+    "samples": 0,
+    "mae": {
+      "ecmwf_ifs025": null,
+      "gfs_seamless": null,
+      "icon_seamless": null,
+      "icon_eu": null,
+      "meteofrance_seamless": null,
+      "ukmo_seamless": null
+    },
+    "weights": {
+      "ecmwf_ifs025": 1.0,
+      "gfs_seamless": 1.0,
+      "icon_seamless": 1.0,
+      "icon_eu": 1.0,
+      "meteofrance_seamless": 1.0,
+      "ukmo_seamless": 1.0
+    },
+    "blend": 0
+  },
+  "wind": {
+    "samples": 0,
+    "mae": {
+      "ecmwf_ifs025": null,
+      "gfs_seamless": null,
+      "icon_seamless": null,
+      "icon_eu": null,
+      "meteofrance_seamless": null,
+      "ukmo_seamless": null
+    },
+    "weights": {
+      "ecmwf_ifs025": 1.0,
+      "gfs_seamless": 1.0,
+      "icon_seamless": 1.0,
+      "icon_eu": 1.0,
+      "meteofrance_seamless": 1.0,
+      "ukmo_seamless": 1.0
+    },
+    "blend": 0
+  },
+  "gust": {
+    "samples": 0,
+    "mae": {
+      "ecmwf_ifs025": null,
+      "gfs_seamless": null,
+      "icon_seamless": null,
+      "icon_eu": null,
+      "meteofrance_seamless": null,
+      "ukmo_seamless": null
+    },
+    "weights": {
+      "ecmwf_ifs025": 1.0,
+      "gfs_seamless": 1.0,
+      "icon_seamless": 1.0,
+      "icon_eu": 1.0,
+      "meteofrance_seamless": 1.0,
+      "ukmo_seamless": 1.0
+    },
+    "blend": 0
+  },
+  "rain": {
+    "samples": 0,
+    "mae": {
+      "ecmwf_ifs025": null,
+      "gfs_seamless": null,
+      "icon_seamless": null,
+      "icon_eu": null,
+      "meteofrance_seamless": null,
+      "ukmo_seamless": null
+    },
+    "weights": {
+      "ecmwf_ifs025": 1.0,
+      "gfs_seamless": 1.0,
+      "icon_seamless": 1.0,
+      "icon_eu": 1.0,
+      "meteofrance_seamless": 1.0,
+      "ukmo_seamless": 1.0
+    },
+    "blend": 0
+  }
+}
