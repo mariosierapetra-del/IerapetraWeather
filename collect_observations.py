@@ -17,3 +17,9 @@ if __name__ == "__main__":
     with urllib.request.urlopen(req, timeout=30) as response:
         print(response.status, response.url, response.headers.get("Content-Type"))
         Page().feed(response.read(2000000).decode(response.headers.get_content_charset() or "utf-8", errors="replace"))
+
+    for name in ("NOAAMO.TXT", "NOAAPRMO.TXT"):
+        print("REPORT", name)
+        req = urllib.request.Request(URL + name, headers={"User-Agent": "IerapetraWeather/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as response:
+            print(response.read(100000).decode("utf-8", errors="replace"))
