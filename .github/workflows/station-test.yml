@@ -1,0 +1,15 @@
+name: Test NOA station
+on:
+  push:
+    paths:
+      - '.github/workflows/station-test.yml'
+      - 'collect_observations.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 collect_observations.py
