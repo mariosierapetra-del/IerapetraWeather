@@ -1,12 +1,12 @@
 {
-  "time": "2026-12-07T18:20:00+02:00",
-  "temp": 8.5,
-  "humidity": 71.0,
-  "wind": 14.5,
+  "time": "2026-12-07T19:30:00+02:00",
+  "temp": 8.9,
+  "humidity": 68.0,
+  "wind": 12.9,
   "direction": "NNW",
   "gust": 45.1,
   "rain": 2.2,
-  "pressure": 1024.8,
+  "pressure": 1025.3,
   "tmax": 10.9,
   "tmin": 8.1
 }
