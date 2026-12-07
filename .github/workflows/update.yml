@@ -1,22 +1,43 @@
 name: Update forecast
-on:
+"on":
   schedule:
-    - cron: "0 * * * *"
+    - cron: "10,40 * * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/update.yml
 permissions:
   contents: write
+concurrency:
+  group: weather-update
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python forecast.py
-      - run: |
+      - name: Current station
+        run: python station_now.py
+      - name: Archive history
+        if: always() && !cancelled()
+        run: python archive_weather.py
+      - name: Evaluate models
+        if: always() && !cancelled()
+        run: python evaluation.py
+      - name: Forecast
+        if: always() && !cancelled()
+        run: python forecast.py
+      - name: Publish available updates
+        if: always() && !cancelled()
+        run: |
           git config user.name "forecast-bot"
           git config user.email "forecast-bot@users.noreply.github.com"
-          git add forecast.json
-          git diff --cached --quiet || git commit -m "Update forecast"
-          git push
+          git add station_now.json forecast.json predictions.json observations.json evaluation.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update weather data"
+          git pull --rebase origin main
+          git push origin HEAD:main
