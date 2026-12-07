@@ -1,0 +1,28 @@
+name: Archive weather history
+on:
+  schedule:
+    - cron: "20 9,10,11,12 * * *"
+  push:
+    paths:
+      - archive_weather.py
+      - .github/workflows/archive-weather.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: archive-weather
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 archive_weather.py
+      - run: |
+          git config user.name "forecast-bot"
+          git config user.email "forecast-bot@users.noreply.github.com"
+          git add predictions.json observations.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive daily weather history"
+          git pull --rebase origin main
+          git push origin HEAD:main
