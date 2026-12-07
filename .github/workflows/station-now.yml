@@ -1,12 +1,5 @@
 name: Update current station
 "on":
-  schedule:
-    - cron: "10 * * * *"
-    - cron: "40 * * * *"
-  push:
-    paths:
-      - station_now.py
-      - .github/workflows/station-now.yml
   workflow_dispatch:
 permissions:
   contents: write
