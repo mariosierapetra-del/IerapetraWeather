@@ -1,12 +1,5 @@
 name: Archive weather history
-on:
-  schedule:
-    - cron: "20 9,10,11,12 * * *"
-  push:
-    paths:
-      - archive_weather.py
-      - evaluation.py
-      - .github/workflows/archive-weather.yml
+"on":
   workflow_dispatch:
 permissions:
   contents: write
