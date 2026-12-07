@@ -179,6 +179,14 @@ async function load() {
     if (!res.ok) throw new Error("HTTP " + res.status);
     const d = (await res.json()).daily;
     const W = KEYS.map(m => weights.w[m]);
+    let evaluation = {};
+    try { const e = await fetch("evaluation.json", {cache:"no-cache"}); if(e.ok) evaluation = await e.json(); } catch (_) {}
+    const group = name => {
+      const g = evaluation[name];
+      if (!g || !Number.isFinite(g.blend) || g.blend < 0 || g.blend > 1 || !KEYS.every(m => Number.isFinite(g.weights?.[m]) && g.weights[m]>0)) return W;
+      return KEYS.map((m,i) => (1-g.blend)*W[i]+g.blend*g.weights[m]);
+    };
+    const T=group("temperature"), R=group("rain"), A=group("wind"), G=group("gust");
     const vals = (field, i) => KEYS.map(m => d[`${field}_${m}`]?.[i] ?? null);
     app.innerHTML = "";
     const days = [];
@@ -188,14 +196,14 @@ async function load() {
       const rain = vals("precipitation_sum", i), wind = vals("wind_speed_10m_max", i);
       const gust = vals("wind_gusts_10m_max", i), dir = vals("wind_direction_10m_dominant", i);
 
-      const rainAvg = wavg(rain, W), gustAvg = wavg(gust, W), dirAvg = dirMean(dir, W);
+      const rainAvg = wavg(rain, R), gustAvg = wavg(gust, G), dirAvg = dirMean(dir, W);
       const cloudAvg = wavg(vals("cloud_cover_mean", i), W);
       const wet = rain.filter(x => x != null && x >= 1).length, total = rain.filter(x => x != null).length;
       const [cls, confText] = confidence(tmax);
       const label = new Date(day).toLocaleDateString("el-GR", { weekday: "long", day: "numeric", month: "long" });
       const info = { name: new Date(day).toLocaleDateString("el-GR", { weekday: "long" }),
-        tmax: Math.round(wavg(tmax, W)), tmin: Math.round(wavg(tmin, W)), rain: rainAvg,
-        wind: Math.round(wavg(wind, W)), gust: Math.round(gustAvg), dir: dirAvg, cls };
+        tmax: Math.round(wavg(tmax, T)), tmin: Math.round(wavg(tmin, T)), rain: rainAvg,
+        wind: Math.round(wavg(wind, A)), gust: Math.round(gustAvg), dir: dirAvg, cls };
       days.push(info);
       const text = dayText(info);
       const gustHtml = gustAvg >= GUST_WARN
@@ -203,19 +211,19 @@ async function load() {
 
       const rows = KEYS.map((m, k) =>
         `<tr><td>${MODELS[m]}</td><td>${tmax[k] ?? "–"}°</td><td>${rain[k] ?? "–"} mm</td>
-         <td>${windText(dir[k])}${wind[k] ?? "–"}</td><td>${gust[k] ?? "–"}</td><td>${W[k].toFixed(1)}</td></tr>`).join("");
+         <td>${windText(dir[k])}${wind[k] ?? "–"}</td><td>${gust[k] ?? "–"}</td><td>${[T,A,G,R].map(v=>v[k].toFixed(1)).join(" / ")}</td></tr>`).join("");
 
       app.insertAdjacentHTML("beforeend", `
         <div class="day ${cls}">
           <div class="head"><h2>${label}</h2><span class="icon">${icon(rainAvg, gustAvg, cloudAvg)}</span></div>
-          <div class="temp">${Math.round(wavg(tmax, W))}° <small>/ ${Math.round(wavg(tmin, W))}°</small></div>
+          <div class="temp">${Math.round(wavg(tmax, T))}° <small>/ ${Math.round(wavg(tmin, T))}°</small></div>
           <div class="row">${wet === 0 ? "Χωρίς βροχή" : `Βροχή ~${rainAvg.toFixed(1)} mm (${wet}/${total} μοντέλα)`}</div>
-          <div class="row">${windText(dirAvg)}${Math.round(wavg(wind, W))} km/h, ${gustHtml}</div>
+          <div class="row">${windText(dirAvg)}${Math.round(wavg(wind, A))} km/h, ${gustHtml}</div>
           <div class="text">${text}</div>
           <div class="conf">${confText}</div>
           <details><summary>Δες κάθε μοντέλο</summary>
             <div class="scroll"><table>
-              <tr><th>Μοντέλο</th><th>Μέγ.</th><th>Βροχή</th><th>Άνεμος km/h</th><th>Ριπές</th><th>Βάρος</th></tr>${rows}
+              <tr><th>Μοντέλο</th><th>Μέγ.</th><th>Βροχή</th><th>Άνεμος km/h</th><th>Ριπές</th><th>Βάρη Θ / Α / Ριπές / Βροχή</th></tr>${rows}
             </table></div>
           </details>
         </div>`);
@@ -227,7 +235,7 @@ async function load() {
       `Τις επόμενες ${days.length} ημέρες η θερμοκρασία κινείται από ${lo}° έως ${hi}°. `
       + (wetDays.length ? `Βροχή αναμένεται: ${wetDays.join(", ")}. ` : "Δεν αναμένεται βροχή. ")
       + `Οι ισχυρότερες ριπές (έως ${windy.gust} km/h): ${windy.name}.` + (windy.gust >= GUST_WARN ? " Προσοχή." : "");
-    document.getElementById("note").textContent = weights.ok
+    document.getElementById("note").textContent = Object.values(evaluation).some(g => g.blend > 0) ? "Σταδιακή στάθμιση βάσει πραγματικών μετρήσεων ΕΑΑ, κυλιόμενο 20ήμερο. Ο άνεμος αξιολογείται με τη μέση ημερήσια ταχύτητα." : weights.ok
       ? "Τα μοντέλα που πέτυχαν καλύτερα τις τελευταίες εβδομάδες μετρούν περισσότερο (σύγκριση με ανάλυση ERA5, όχι με σταθμό). Το χρώμα στα αριστερά δείχνει πόσο συμφωνούν τα μοντέλα."
       : "Δεν υπολογίστηκαν βάρη, οπότε όλα τα μοντέλα μετρούν το ίδιο. Το χρώμα στα αριστερά δείχνει πόσο συμφωνούν.";
   } catch (e) {
