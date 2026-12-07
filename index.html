@@ -110,7 +110,7 @@ const BFT = km => [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118].filter(t => k
 const DIRNAMES = ["Βόρειος","Βορειοανατολικός","Ανατολικός","Νοτιοανατολικός","Νότιος","Νοτιοδυτικός","Δυτικός","Βορειοδυτικός"];
 function dayText(o) {
   const parts = [];
-  parts.push(o.rain >= 5 ? "Βροχερή μέρα." : o.rain >= 1 ? "Πιθανές τοπικές βροχές." : "Χωρίς βροχή.");
+  parts.push(o.rain >= 5 ? "Βροχερή μέρα." : o.rain >= 1 ? "Πιθανές τοπικές βροχές." : o.rain >= 0.05 ? "Πιθανότητα ασθενούς βροχής." : "Χωρίς αξιόλογη βροχή.");
   parts.push(`Θερμοκρασία από ${o.tmin}° έως ${o.tmax}°.`);
   const dirTxt = o.dir == null ? "Άνεμος" : `${DIRNAMES[Math.round(o.dir / 45) % 8]} άνεμος`;
   parts.push(`${dirTxt} ${BFT(o.wind)} Μπφ (γύρω στα ${o.wind} km/h), με ριπές έως ${o.gust} km/h.`);
@@ -217,7 +217,7 @@ async function load() {
         <div class="day ${cls}">
           <div class="head"><h2>${label}</h2><span class="icon">${icon(rainAvg, gustAvg, cloudAvg)}</span></div>
           <div class="temp">${Math.round(wavg(tmax, T))}° <small>/ ${Math.round(wavg(tmin, T))}°</small></div>
-          <div class="row">${wet === 0 ? "Χωρίς βροχή" : `Βροχή ~${rainAvg.toFixed(1)} mm (${wet}/${total} μοντέλα)`}</div>
+          <div class="row">${rainAvg < 0.05 && wet === 0 ? "Χωρίς αξιόλογη βροχή" : `Βροχή ~${rainAvg.toFixed(1)} mm (${wet}/${total} μοντέλα)`}</div>
           <div class="row">${windText(dirAvg)}${Math.round(wavg(wind, A))} km/h, ${gustHtml}</div>
           <div class="text">${text}</div>
           <div class="conf">${confText}</div>
@@ -229,7 +229,7 @@ async function load() {
         </div>`);
     });
     const lo = Math.min(...days.map(x => x.tmin)), hi = Math.max(...days.map(x => x.tmax));
-    const wetDays = days.filter(x => x.rain >= 1).map(x => x.name);
+    const wetDays = days.filter(x => x.rain >= 0.05).map(x => x.name);
     const windy = days.reduce((a, b) => (b.gust > a.gust ? b : a));
     document.getElementById("summary").textContent =
       `Τις επόμενες ${days.length} ημέρες η θερμοκρασία κινείται από ${lo}° έως ${hi}°. `
