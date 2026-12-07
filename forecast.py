@@ -121,9 +121,34 @@ def day_text(o):
     if o["gust"] >= GUST_WARN: p.append("Προσοχή στις ριπές.")
     return " ".join(p)
 
+def local_weights(base):
+    """Blend local station skill with the existing baseline, per variable."""
+    groups = ("temperature", "wind", "gust", "rain")
+    baseline = [base[m] for m in KEYS]
+    result = {g: list(baseline) for g in groups}
+    blends = {g: 0.0 for g in groups}
+    try:
+        with open("evaluation.json", encoding="utf-8") as f:
+            evaluation = json.load(f)
+        for g in groups:
+            row = evaluation.get(g, {})
+            blend = row.get("blend", 0)
+            weights = row.get("weights", {})
+            if not isinstance(blend, (int, float)) or not 0 <= blend <= 1:
+                continue
+            if not all(isinstance(weights.get(m), (int, float)) and math.isfinite(weights[m]) and weights[m] > 0 for m in KEYS):
+                continue
+            result[g] = [(1-blend)*base[m] + blend*weights[m] for m in KEYS]
+            blends[g] = blend
+    except (OSError, ValueError, TypeError, AttributeError) as e:
+        print("Local weights unavailable:", e)
+    return result, blends
+
 def main():
     weights, ok = get_weights()
     W = [weights[m] for m in KEYS]
+    local, blends = local_weights(weights)
+    T, A, G, R = (local[g] for g in ("temperature", "wind", "gust", "rain"))
     url = ("https://api.open-meteo.com/v1/forecast" f"?latitude={LAT}&longitude={LON}"
            "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,cloud_cover_mean"
            f"&models={','.join(KEYS)}&timezone=Europe%2FAthens&forecast_days=5")
@@ -135,15 +160,17 @@ def main():
         MODELS[m]: round(weights[m], 2)
         for m in KEYS
     },
+    "local_blend": blends,
+    "weights_by_variable": {g: {MODELS[m]: round(v, 4) for m, v in zip(KEYS, ws)} for g, ws in local.items()},
     "days": []
 }
     for i, day in enumerate(d["time"]):
         col = lambda f: [at(d, f, m, i) for m in KEYS]
         dirv = dir_mean(col("wind_direction_10m_dominant"), W)
         o = {"date": day, "name": WEEK[date.fromisoformat(day).weekday()],
-             "tmax": round(wavg(col("temperature_2m_max"), W)), "tmin": round(wavg(col("temperature_2m_min"), W)),
-             "rain": round(wavg(col("precipitation_sum"), W), 1), "wind": round(wavg(col("wind_speed_10m_max"), W)),
-             "gust": round(wavg(col("wind_gusts_10m_max"), W)), "dir": None if dirv is None else round(dirv)}
+             "tmax": round(wavg(col("temperature_2m_max"), T)), "tmin": round(wavg(col("temperature_2m_min"), T)),
+             "rain": round(wavg(col("precipitation_sum"), R), 1), "wind": round(wavg(col("wind_speed_10m_max"), A)),
+             "gust": round(wavg(col("wind_gusts_10m_max"), G)), "dir": None if dirv is None else round(dirv)}
         o["dir_text"] = "" if o["dir"] is None else COMPASS[round(o["dir"] / 45) % 8]
         o["bft"] = bft(o["wind"])
         o["gust_bft"] = bft(o["gust"])
