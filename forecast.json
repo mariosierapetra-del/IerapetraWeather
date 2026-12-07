@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:04+00:00",
+ "updated": "2026-12-07T18:30+00:00",
  "weights_ok": true,
  "weights": {
   "ECMWF": 0.95,
@@ -8,6 +8,46 @@
   "ICON-EU": 0.97,
   "Météo-France": 0.83,
   "UK Met": 1.19
+ },
+ "local_blend": {
+  "temperature": 0,
+  "wind": 0,
+  "gust": 0,
+  "rain": 0
+ },
+ "weights_by_variable": {
+  "temperature": {
+   "ECMWF": 0.9539,
+   "GFS": 1.0874,
+   "ICON": 0.972,
+   "ICON-EU": 0.972,
+   "Météo-France": 0.8289,
+   "UK Met": 1.1858
+  },
+  "wind": {
+   "ECMWF": 0.9539,
+   "GFS": 1.0874,
+   "ICON": 0.972,
+   "ICON-EU": 0.972,
+   "Météo-France": 0.8289,
+   "UK Met": 1.1858
+  },
+  "gust": {
+   "ECMWF": 0.9539,
+   "GFS": 1.0874,
+   "ICON": 0.972,
+   "ICON-EU": 0.972,
+   "Météo-France": 0.8289,
+   "UK Met": 1.1858
+  },
+  "rain": {
+   "ECMWF": 0.9539,
+   "GFS": 1.0874,
+   "ICON": 0.972,
+   "ICON-EU": 0.972,
+   "Météo-France": 0.8289,
+   "UK Met": 1.1858
+  }
  },
  "days": [
   {
