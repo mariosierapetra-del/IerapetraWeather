@@ -14,7 +14,7 @@ def label(x,y,s,size=34,color="#ffffff",bold=False,anchor="la"):
     f=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans"+("-Bold" if bold else "")+".ttf",size)
     g.text((x,y),str(s),font=f,fill=color,anchor=anchor)
 label(60,48,"IerapetraWeather",48,bold=True)
-label(60,112,"ΚΑΙΡΟΣ ΙΕΡΑΠΕΤΡΑΣ",30,"#91ddff",True)
+label(60,112,"ΑΥΡΙΑΝΗ ΠΡΟΓΝΩΣΗ" if day_index else "Ο ΚΑΙΡΟΣ ΣΗΜΕΡΑ",30,"#91ddff",True)
 label(60,174,d["name"]+"  "+datetime.fromisoformat(d["date"]).strftime("%d/%m/%Y"),38)
 g.rounded_rectangle((60,250,1020,535),radius=30,fill="#21496c")
 label(100,280,"ΘΕΡΜΟΚΡΑΣΙΑ",30,"#b9dfff",True)
