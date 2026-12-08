@@ -40,5 +40,5 @@ for x,y,title,value,sub in [
     label(x+24,y+58,value,43,bold=True)
     label(x+24,y+119,sub,24,"#b9dfff")
 label(540,950,"Συνδυαστική πρόγνωση 6 μοντέλων",28,"#b9dfff",anchor="ma")
-label(540,1000,"ierapetraweather.pages.dev",32,bold=True,anchor="ma")
+label(540,1000,"ierapetraweather.com",32,bold=True,anchor="ma")
 im.save("tomorrow-weather.jpg" if day_index else "daily-weather.jpg",quality=92,optimize=True)
