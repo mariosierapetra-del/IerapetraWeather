@@ -114,7 +114,7 @@ def icon(rain, gust, cloud=None):
     return "☁️"
 
 def day_text(o):
-    p = ["Βροχερή μέρα." if o["rain"] >= 5 else "Πιθανές τοπικές βροχές." if o["rain"] >= 1 else "Χωρίς βροχή."]
+    p = ["Βροχερή μέρα." if o["rain"] >= 5 else "Πιθανές τοπικές βροχές." if o["rain"] >= 1 else "Πιθανότητα ασθενούς βροχής." if o["rain"] >= 0.05 else "Χωρίς αξιόλογη βροχή."]
     p.append(f"Θερμοκρασία από {o['tmin']}° έως {o['tmax']}°.")
     who = "Άνεμος" if o["dir"] is None else f"{DIRNAMES[round(o['dir'] / 45) % 8]} άνεμος"
     p.append(f"{who} {o['bft']} Μπφ (γύρω στα {o['wind']} km/h), με ριπές έως {o['gust']} km/h.")
