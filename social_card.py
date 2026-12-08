@@ -1,9 +1,10 @@
-import json
+import json, sys
 from datetime import datetime
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-d=json.loads(Path("forecast.json").read_text())["days"][0]
+day_index = 1 if "--tomorrow" in sys.argv else 0
+d=json.loads(Path("forecast.json").read_text())["days"][day_index]
 im=Image.new("RGB",(1080,1080),"#102c4a")
 g=ImageDraw.Draw(im)
 for y in range(1080):
@@ -13,7 +14,7 @@ def label(x,y,s,size=34,color="#ffffff",bold=False,anchor="la"):
     f=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans"+("-Bold" if bold else "")+".ttf",size)
     g.text((x,y),str(s),font=f,fill=color,anchor=anchor)
 label(60,48,"IerapetraWeather",48,bold=True)
-label(60,112,"ΚΑΙΡΟΣ ΙΕΡΑΠΕΤΡΑΣ",30,"#91ddff",True)
+label(60,112,"ΑΥΡΙΑΝΗ ΠΡΟΓΝΩΣΗ" if day_index else "ΚΑΙΡΟΣ ΙΕΡΑΠΕΤΡΑΣ",30,"#91ddff",True)
 label(60,174,d["name"]+"  "+datetime.fromisoformat(d["date"]).strftime("%d/%m/%Y"),38)
 g.rounded_rectangle((60,250,1020,535),radius=30,fill="#21496c")
 label(100,280,"ΘΕΡΜΟΚΡΑΣΙΑ",30,"#b9dfff",True)
@@ -40,4 +41,4 @@ for x,y,title,value,sub in [
     label(x+24,y+119,sub,24,"#b9dfff")
 label(540,950,"Συνδυαστική πρόγνωση 6 μοντέλων",28,"#b9dfff",anchor="ma")
 label(540,1000,"ierapetraweather.pages.dev",32,bold=True,anchor="ma")
-im.save("daily-weather.jpg",quality=92,optimize=True)
+im.save("tomorrow-weather.jpg" if day_index else "daily-weather.jpg",quality=92,optimize=True)
