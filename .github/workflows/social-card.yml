@@ -1,0 +1,32 @@
+name: Daily social card
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: '45 3,4 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: weather-update
+  cancel-in-progress: false
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate and publish
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = schedule ] && [ "$(TZ=Europe/Athens date +%H)" != 06 ]; then exit 0; fi
+          python -m pip install Pillow
+          python social_card.py
+          git config user.name forecast-bot
+          git config user.email forecast-bot@users.noreply.github.com
+          git add daily-weather.jpg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update daily social weather card"
+          git pull --rebase origin main
+          git push origin HEAD:main
