@@ -49,6 +49,43 @@
   .err { color:var(--bad); }
   .app-download { display:block; text-align:center; background:var(--sea); color:var(--bg); font-family:system-ui,sans-serif; font-weight:700; padding:12px; border-radius:12px; text-decoration:none; margin:0 0 6px; }
   .app-download-note { text-align:center; font: .78rem system-ui,sans-serif; color:var(--muted); margin:0 0 18px; }
+
+  /* Visual refresh only */
+  :root { --bg:#edf4fa; --ink:#18334b; --muted:#526c81; --card:#ffffff; --line:#d5e2ed; --sea:#126b9a; --ok:#27805e; --mid:#a66b08; --bad:#bd3434; --soft:#eef5fb; --shadow:0 5px 22px #18334b0c; }
+  @media (prefers-color-scheme:dark) {
+    :root { --bg:#101e2c; --ink:#e7f0f8; --muted:#a9bfd1; --card:#192d40; --line:#344b60; --sea:#79c9f3; --ok:#65c69a; --mid:#f0c16a; --bad:#ff9292; --soft:#22394e; --shadow:0 5px 22px #0002; }
+  }
+  body { max-width:1100px; padding:24px 20px 40px; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:15px; }
+  .banner { max-width:760px; margin:0 auto 22px; border-radius:20px; box-shadow:var(--shadow); }
+  .now { background:linear-gradient(145deg,#103c59,#17688e); color:#fff; border:0; border-radius:22px; padding:24px; box-shadow:var(--shadow); }
+  .now h2 { font-size:1.05rem; font-weight:600; color:#e0f0fa; }
+  .now .big { font-size:3.8rem; font-weight:650; letter-spacing:-.06em; color:white; margin:8px 0 16px; }
+  .now .row { padding:7px 0; border-bottom:1px solid #ffffff24; }
+  .now .src,.now .src a { color:#e0f0fa; }
+  .brief { background:var(--card); padding:20px; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); line-height:1.7; }
+  .brief:not(:empty)::before { content:"Συνοπτική πρόγνωση"; display:block; font-size:.8rem; font-weight:750; letter-spacing:.04em; color:var(--sea); margin-bottom:8px; }
+  .brief:empty { display:none; }
+  #app { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+  .day { min-width:0; margin:0; padding:18px; border-radius:18px; border-left-width:5px; box-shadow:var(--shadow); }
+  .head { align-items:center; gap:8px; }
+  .head h2 { font-size:1.05rem; font-weight:700; }
+  .icon { font-size:2.5rem; line-height:1.1; }
+  .temp { font-size:2.8rem; font-weight:650; letter-spacing:-.05em; margin:8px 0 12px; }
+  .temp small { font-size:1.35rem; font-weight:500; letter-spacing:0; }
+  .day .row { padding:4px 0; }
+  .day .text { background:var(--soft); border-radius:12px; padding:13px; margin-top:14px; line-height:1.65; }
+  .day .text::before { content:"Πρόγνωση ημέρας"; display:block; font-size:.78rem; font-weight:750; color:var(--sea); margin-bottom:5px; }
+  .conf { font-size:.82rem; margin-top:12px; font-weight:600; }
+  .day.ok .conf { color:var(--ok); } .day.mid .conf { color:var(--mid); } .day.bad .conf { color:var(--bad); }
+  details { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  summary { color:var(--sea); font-weight:600; padding:5px 0; }
+  .scroll { max-width:100%; }
+  td,th { padding:8px 6px; }
+  .note { line-height:1.65; padding:12px 0; }
+  .app-download { max-width:460px; margin:0 auto 8px; background:#126b9a; color:white; padding:15px; }
+  .app-download:focus-visible,summary:focus-visible { outline:3px solid var(--sea); outline-offset:3px; }
+  @media(min-width:760px) { #app { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; } .now { padding:28px; } }
+  @media(max-width:420px) { body { padding:12px 12px 30px; } .day { padding:14px; } .now { padding:20px; } }
 </style>
 </head>
 <body>
