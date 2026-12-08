@@ -182,6 +182,29 @@ def main():
         out["days"].append(o)
         for k, v in o.items():            # επίπεδα κλειδιά (d0_tmax κ.λπ.) για εύκολη ανάγνωση από το widget
             out[f"d{i}_{k}"] = v
+    # Preserve the exact model inputs and published blend for every forecast run.
+    # Separate from predictions.json so existing evaluation remains compatible.
+    from pathlib import Path
+    from zoneinfo import ZoneInfo
+    path = Path("forecast_history.json")
+    history = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    captured = datetime.now(timezone.utc)
+    local_date = captured.astimezone(ZoneInfo("Europe/Athens")).date()
+    fields = {"tmax":"temperature_2m_max","tmin":"temperature_2m_min",
+              "rain":"precipitation_sum","wind":"wind_speed_10m_max",
+              "gust":"wind_gusts_10m_max","dir":"wind_direction_10m_dominant",
+              "cloud":"cloud_cover_mean"}
+    for i, day in enumerate(d["time"]):
+        lead = (date.fromisoformat(day) - local_date).days
+        if lead < 0:
+            continue
+        entry = {"captured_at": captured.isoformat(), "lead_days": lead,
+                 "models": {m: {k: at(d, f, m, i) for k, f in fields.items()} for m in KEYS},
+                 "combined": out["days"][i], "weights_by_variable": out["weights_by_variable"]}
+        history.setdefault(day, []).append(entry)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(history, ensure_ascii=False, indent=1)+"\n", encoding="utf-8")
+    tmp.replace(path)
     with open("forecast.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print("ok, weights:", ok)
