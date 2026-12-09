@@ -1,10 +1,15 @@
 import json, sys
-from datetime import datetime
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 day_index = 1 if "--tomorrow" in sys.argv else 0
-d=json.loads(Path("forecast.json").read_text())["days"][day_index]
+target = (datetime.now(ZoneInfo("Europe/Athens")).date() + timedelta(days=day_index)).isoformat()
+days = json.loads(Path("forecast.json").read_text())["days"]
+d = next((day for day in days if day["date"] == target), None)
+if d is None:
+    raise SystemExit(f"No forecast for {target}; refusing to generate a stale card")
 im=Image.new("RGB",(1080,1080),"#102c4a")
 g=ImageDraw.Draw(im)
 for y in range(1080):
