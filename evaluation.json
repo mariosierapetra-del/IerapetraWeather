@@ -1,13 +1,13 @@
 {
   "temperature": {
-    "samples": 1,
+    "samples": 2,
     "mae": {
-      "ecmwf_ifs025": 0.8999999999999995,
-      "gfs_seamless": 0.20000000000000018,
-      "icon_seamless": 0.7999999999999998,
-      "icon_eu": 0.7999999999999998,
-      "meteofrance_seamless": 2.3499999999999996,
-      "ukmo_seamless": 2.35
+      "ecmwf_ifs025": 1.1249999999999993,
+      "gfs_seamless": 0.7000000000000002,
+      "icon_seamless": 1.1249999999999996,
+      "icon_eu": 1.1249999999999996,
+      "meteofrance_seamless": 1.6249999999999996,
+      "ukmo_seamless": 2.55
     },
     "weights": {
       "ecmwf_ifs025": 1.0,
@@ -20,14 +20,14 @@
     "blend": 0
   },
   "wind": {
-    "samples": 1,
+    "samples": 2,
     "mae": {
-      "ecmwf_ifs025": 2.8000000000000007,
-      "gfs_seamless": 7.699999999999999,
-      "icon_seamless": 15.0,
-      "icon_eu": 15.0,
-      "meteofrance_seamless": 1.0,
-      "ukmo_seamless": 0.5
+      "ecmwf_ifs025": 2.45,
+      "gfs_seamless": 4.25,
+      "icon_seamless": 8.1,
+      "icon_eu": 8.1,
+      "meteofrance_seamless": 1.9500000000000002,
+      "ukmo_seamless": 1.85
     },
     "weights": {
       "ecmwf_ifs025": 1.0,
@@ -40,14 +40,14 @@
     "blend": 0
   },
   "gust": {
-    "samples": 1,
+    "samples": 2,
     "mae": {
-      "ecmwf_ifs025": 17.700000000000003,
-      "gfs_seamless": 6.100000000000001,
-      "icon_seamless": 28.099999999999994,
-      "icon_eu": 28.099999999999994,
-      "meteofrance_seamless": 0.7000000000000028,
-      "ukmo_seamless": 3.6000000000000014
+      "ecmwf_ifs025": 10.200000000000001,
+      "gfs_seamless": 8.200000000000001,
+      "icon_seamless": 15.549999999999997,
+      "icon_eu": 15.549999999999997,
+      "meteofrance_seamless": 1.3000000000000007,
+      "ukmo_seamless": 3.1500000000000004
     },
     "weights": {
       "ecmwf_ifs025": 1.0,
@@ -60,14 +60,14 @@
     "blend": 0
   },
   "rain": {
-    "samples": 1,
+    "samples": 2,
     "mae": {
-      "ecmwf_ifs025": 1.3000000000000003,
-      "gfs_seamless": 2.2,
-      "icon_seamless": 2.2,
-      "icon_eu": 2.2,
-      "meteofrance_seamless": 2.2,
-      "ukmo_seamless": 2.2
+      "ecmwf_ifs025": 0.6500000000000001,
+      "gfs_seamless": 1.1,
+      "icon_seamless": 1.1,
+      "icon_eu": 1.1,
+      "meteofrance_seamless": 1.1,
+      "ukmo_seamless": 1.1
     },
     "weights": {
       "ecmwf_ifs025": 1.0,
