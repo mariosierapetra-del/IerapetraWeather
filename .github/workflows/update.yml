@@ -36,9 +36,12 @@ jobs:
         if: always() && !cancelled()
         continue-on-error: true
         run: |
-          python -m pip install Pillow
-          python social_card.py
-          python social_card.py --tomorrow
+          hour=$(TZ=Europe/Athens date +%H)
+          case "$hour" in
+            06) python -m pip install Pillow && python social_card.py ;;
+            20) python -m pip install Pillow && python social_card.py --tomorrow ;;
+            *) echo "Outside social card generation window" ;;
+          esac
       - name: Publish available updates
         if: always() && !cancelled()
         run: |
