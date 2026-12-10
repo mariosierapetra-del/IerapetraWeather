@@ -22,5 +22,13 @@
     "tmin": 6.1,
     "wind": null,
     "wind_mean": 5.9
+  },
+  "2026-12-10": {
+    "gust": 67.6,
+    "rain": 1.0,
+    "tmax": 17.9,
+    "tmin": 6.8,
+    "wind": null,
+    "wind_mean": 15.5
   }
 }
