@@ -22,12 +22,12 @@
   "wind": {
     "samples": 4,
     "mae": {
-      "ecmwf_ifs025": 3.1250000000000004,
-      "gfs_seamless": 3.6750000000000003,
-      "icon_seamless": 5.45,
-      "icon_eu": 5.45,
-      "meteofrance_seamless": 2.325,
-      "ukmo_seamless": 4.550000000000001
+      "ecmwf_ifs025": 3.1,
+      "gfs_seamless": 3.7000000000000006,
+      "icon_seamless": 5.4750000000000005,
+      "icon_eu": 5.4750000000000005,
+      "meteofrance_seamless": 2.3,
+      "ukmo_seamless": 4.575000000000001
     },
     "weights": {
       "ecmwf_ifs025": 1.0,
