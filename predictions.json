@@ -316,5 +316,58 @@
         "wind_mean": 20.7
       }
     }
+  },
+  "2026-12-14": {
+    "captured_at": "2026-12-13T00:00:56.417916+02:00",
+    "models": {
+      "ecmwf_ifs025": {
+        "gust": 25.9,
+        "rain": 0.0,
+        "tmax": 13.8,
+        "tmin": 9.6,
+        "wind": 11.5,
+        "wind_mean": 7.3
+      },
+      "gfs_seamless": {
+        "gust": 27.4,
+        "rain": 0.0,
+        "tmax": 13.9,
+        "tmin": 7.6,
+        "wind": 26.4,
+        "wind_mean": 10.7
+      },
+      "icon_eu": {
+        "gust": 46.8,
+        "rain": 0.0,
+        "tmax": 14.9,
+        "tmin": 11.3,
+        "wind": 28.3,
+        "wind_mean": 13.3
+      },
+      "icon_seamless": {
+        "gust": 46.8,
+        "rain": 0.0,
+        "tmax": 14.9,
+        "tmin": 11.3,
+        "wind": 28.3,
+        "wind_mean": 13.3
+      },
+      "meteofrance_seamless": {
+        "gust": 40.3,
+        "rain": 0.0,
+        "tmax": 16.0,
+        "tmin": 9.7,
+        "wind": 18.1,
+        "wind_mean": 7.5
+      },
+      "ukmo_seamless": {
+        "gust": 50.4,
+        "rain": 0.0,
+        "tmax": 15.0,
+        "tmin": 5.2,
+        "wind": 20.2,
+        "wind_mean": 7.1
+      }
+    }
   }
 }
