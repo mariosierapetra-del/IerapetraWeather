@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T23:00+00:00",
+ "updated": "2026-12-15T23:30+00:00",
  "weights_ok": true,
  "weights": {
   "ECMWF": 1.46,
@@ -25,12 +25,12 @@
    "UK Met": 1.0752
   },
   "wind": {
-   "ECMWF": 1.3624,
-   "GFS": 0.9589,
-   "ICON": 0.713,
-   "ICON-EU": 0.713,
-   "Météo-France": 1.0753,
-   "UK Met": 1.1775
+   "ECMWF": 1.3594,
+   "GFS": 0.9568,
+   "ICON": 0.7149,
+   "ICON-EU": 0.7149,
+   "Météo-France": 1.0784,
+   "UK Met": 1.1756
   },
   "gust": {
    "ECMWF": 1.3221,
