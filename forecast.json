@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T00:30+00:00",
+ "updated": "2026-12-15T01:00+00:00",
  "weights_ok": true,
  "weights": {
   "ECMWF": 1.46,
@@ -126,7 +126,7 @@
    "rain": 0.0,
    "wind": 17,
    "gust": 29,
-   "dir": 215,
+   "dir": 216,
    "dir_text": "ΝΔ",
    "bft": 3,
    "gust_bft": 5,
@@ -203,7 +203,7 @@
  "d4_rain": 0.0,
  "d4_wind": 17,
  "d4_gust": 29,
- "d4_dir": 215,
+ "d4_dir": 216,
  "d4_dir_text": "ΝΔ",
  "d4_bft": 3,
  "d4_gust_bft": 5,
