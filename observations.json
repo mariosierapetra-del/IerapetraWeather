@@ -78,5 +78,13 @@
     "tmin": 12.2,
     "wind": null,
     "wind_mean": 28.7
+  },
+  "2026-12-17": {
+    "gust": 69.2,
+    "rain": 0.0,
+    "tmax": 16.5,
+    "tmin": 12.7,
+    "wind": null,
+    "wind_mean": 24.8
   }
 }
