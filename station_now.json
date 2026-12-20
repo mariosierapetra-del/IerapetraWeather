@@ -1,12 +1,12 @@
 {
-  "time": "2026-12-20T06:20:00+02:00",
-  "temp": 8.8,
+  "time": "2026-12-20T06:50:00+02:00",
+  "temp": 8.6,
   "humidity": 85.0,
   "wind": 6.4,
   "direction": "NNE",
   "gust": 27.4,
   "rain": 0.0,
-  "pressure": 1024.8,
+  "pressure": 1025.1,
   "tmax": 16.2,
-  "tmin": 8.8
+  "tmin": 8.6
 }
