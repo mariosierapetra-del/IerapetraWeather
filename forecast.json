@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:31+00:00",
+ "updated": "2026-12-20T12:01+00:00",
  "weights_ok": true,
  "weights": {
   "ECMWF": 1.55,
@@ -89,7 +89,7 @@
    "name": "Τρίτη",
    "tmax": 18,
    "tmin": 15,
-   "rain": 3.6,
+   "rain": 3.7,
    "wind": 27,
    "gust": 47,
    "dir": 190,
@@ -170,7 +170,7 @@
  "d2_name": "Τρίτη",
  "d2_tmax": 18,
  "d2_tmin": 15,
- "d2_rain": 3.6,
+ "d2_rain": 3.7,
  "d2_wind": 27,
  "d2_gust": 47,
  "d2_dir": 190,
