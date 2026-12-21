@@ -310381,6 +310381,117 @@
      "UK Met": 0.9359
     }
    }
+  },
+  {
+   "captured_at": "2026-12-21T23:01:04.502380+00:00",
+   "lead_days": 0,
+   "models": {
+    "ecmwf_ifs025": {
+     "tmax": 17.8,
+     "tmin": 15.0,
+     "rain": 4.0,
+     "wind": 26.1,
+     "gust": 41.0,
+     "dir": 193,
+     "cloud": 38
+    },
+    "gfs_seamless": {
+     "tmax": 18.4,
+     "tmin": 13.9,
+     "rain": 2.2,
+     "wind": 26.3,
+     "gust": 35.3,
+     "dir": 187,
+     "cloud": 29
+    },
+    "icon_seamless": {
+     "tmax": 18.6,
+     "tmin": 14.7,
+     "rain": 3.8,
+     "wind": 24.5,
+     "gust": 44.3,
+     "dir": 183,
+     "cloud": 66
+    },
+    "icon_eu": {
+     "tmax": 18.6,
+     "tmin": 14.7,
+     "rain": 3.8,
+     "wind": 24.5,
+     "gust": 44.3,
+     "dir": 183,
+     "cloud": 66
+    },
+    "meteofrance_seamless": {
+     "tmax": 18.0,
+     "tmin": 13.3,
+     "rain": 5.5,
+     "wind": 34.9,
+     "gust": 50.0,
+     "dir": 200,
+     "cloud": 43
+    },
+    "ukmo_seamless": {
+     "tmax": 18.8,
+     "tmin": 13.4,
+     "rain": 3.1,
+     "wind": 26.6,
+     "gust": 56.9,
+     "dir": 183,
+     "cloud": 35
+    }
+   },
+   "combined": {
+    "date": "2026-12-22",
+    "name": "Τρίτη",
+    "tmax": 18,
+    "tmin": 14,
+    "rain": 3.8,
+    "wind": 27,
+    "gust": 46,
+    "dir": 189,
+    "dir_text": "Ν",
+    "bft": 4,
+    "gust_bft": 6,
+    "short": "Τρί",
+    "cloud": 43,
+    "icon": "🌦️",
+    "text": "Πιθανές τοπικές βροχές. Θερμοκρασία από 14° έως 18°. Νότιος άνεμος 4 Μπφ (γύρω στα 27 km/h), με ριπές έως 46 km/h."
+   },
+   "weights_by_variable": {
+    "temperature": {
+     "ECMWF": 1.2102,
+     "GFS": 0.9537,
+     "ICON": 0.9201,
+     "ICON-EU": 0.9201,
+     "Météo-France": 1.0509,
+     "UK Met": 0.945
+    },
+    "wind": {
+     "ECMWF": 1.2335,
+     "GFS": 1.0677,
+     "ICON": 0.7719,
+     "ICON-EU": 0.7719,
+     "Météo-France": 0.9754,
+     "UK Met": 1.1797
+    },
+    "gust": {
+     "ECMWF": 1.2073,
+     "GFS": 0.8438,
+     "ICON": 0.7445,
+     "ICON-EU": 0.7445,
+     "Météo-France": 0.9801,
+     "UK Met": 1.4799
+    },
+    "rain": {
+     "ECMWF": 1.4672,
+     "GFS": 0.8496,
+     "ICON": 0.8475,
+     "ICON-EU": 0.8475,
+     "Météo-France": 1.0523,
+     "UK Met": 0.9359
+    }
+   }
   }
  ],
  "2026-12-23": [
@@ -326145,6 +326256,117 @@
      "UK Met": 0.9359
     }
    }
+  },
+  {
+   "captured_at": "2026-12-21T23:01:04.502380+00:00",
+   "lead_days": 1,
+   "models": {
+    "ecmwf_ifs025": {
+     "tmax": 17.9,
+     "tmin": 15.1,
+     "rain": 0.7,
+     "wind": 19.6,
+     "gust": 32.0,
+     "dir": 134,
+     "cloud": 71
+    },
+    "gfs_seamless": {
+     "tmax": 18.0,
+     "tmin": 13.9,
+     "rain": 0.6,
+     "wind": 18.6,
+     "gust": 20.2,
+     "dir": 172,
+     "cloud": 89
+    },
+    "icon_seamless": {
+     "tmax": 18.6,
+     "tmin": 14.8,
+     "rain": 0.7,
+     "wind": 16.9,
+     "gust": 29.2,
+     "dir": 118,
+     "cloud": 94
+    },
+    "icon_eu": {
+     "tmax": 18.6,
+     "tmin": 14.8,
+     "rain": 0.7,
+     "wind": 16.9,
+     "gust": 29.2,
+     "dir": 118,
+     "cloud": 94
+    },
+    "meteofrance_seamless": {
+     "tmax": 18.1,
+     "tmin": 13.3,
+     "rain": 0.1,
+     "wind": 12.9,
+     "gust": 23.8,
+     "dir": 132,
+     "cloud": 85
+    },
+    "ukmo_seamless": {
+     "tmax": 18.8,
+     "tmin": 13.5,
+     "rain": 0.0,
+     "wind": 22.7,
+     "gust": 47.9,
+     "dir": 167,
+     "cloud": 72
+    }
+   },
+   "combined": {
+    "date": "2026-12-23",
+    "name": "Τετάρτη",
+    "tmax": 18,
+    "tmin": 14,
+    "rain": 0.5,
+    "wind": 18,
+    "gust": 32,
+    "dir": 143,
+    "dir_text": "ΝΑ",
+    "bft": 3,
+    "gust_bft": 5,
+    "short": "Τετ",
+    "cloud": 81,
+    "icon": "☁️",
+    "text": "Πιθανότητα ασθενούς βροχής. Θερμοκρασία από 14° έως 18°. Νοτιοανατολικός άνεμος 3 Μπφ (γύρω στα 18 km/h), με ριπές έως 32 km/h."
+   },
+   "weights_by_variable": {
+    "temperature": {
+     "ECMWF": 1.2102,
+     "GFS": 0.9537,
+     "ICON": 0.9201,
+     "ICON-EU": 0.9201,
+     "Météo-France": 1.0509,
+     "UK Met": 0.945
+    },
+    "wind": {
+     "ECMWF": 1.2335,
+     "GFS": 1.0677,
+     "ICON": 0.7719,
+     "ICON-EU": 0.7719,
+     "Météo-France": 0.9754,
+     "UK Met": 1.1797
+    },
+    "gust": {
+     "ECMWF": 1.2073,
+     "GFS": 0.8438,
+     "ICON": 0.7445,
+     "ICON-EU": 0.7445,
+     "Météo-France": 0.9801,
+     "UK Met": 1.4799
+    },
+    "rain": {
+     "ECMWF": 1.4672,
+     "GFS": 0.8496,
+     "ICON": 0.8475,
+     "ICON-EU": 0.8475,
+     "Météo-France": 1.0523,
+     "UK Met": 0.9359
+    }
+   }
   }
  ],
  "2026-12-24": [
@@ -336914,6 +337136,117 @@
      "UK Met": 0.9359
     }
    }
+  },
+  {
+   "captured_at": "2026-12-21T23:01:04.502380+00:00",
+   "lead_days": 2,
+   "models": {
+    "ecmwf_ifs025": {
+     "tmax": 17.9,
+     "tmin": 14.8,
+     "rain": 0.2,
+     "wind": 30.4,
+     "gust": 50.4,
+     "dir": 132,
+     "cloud": 52
+    },
+    "gfs_seamless": {
+     "tmax": 18.2,
+     "tmin": 13.4,
+     "rain": 0.4,
+     "wind": 17.2,
+     "gust": 28.8,
+     "dir": 178,
+     "cloud": 75
+    },
+    "icon_seamless": {
+     "tmax": 19.4,
+     "tmin": 15.5,
+     "rain": 0.0,
+     "wind": 35.8,
+     "gust": 60.8,
+     "dir": 156,
+     "cloud": 89
+    },
+    "icon_eu": {
+     "tmax": 19.4,
+     "tmin": 15.5,
+     "rain": 0.0,
+     "wind": 35.8,
+     "gust": 60.8,
+     "dir": 156,
+     "cloud": 89
+    },
+    "meteofrance_seamless": {
+     "tmax": 18.2,
+     "tmin": 14.2,
+     "rain": 0.0,
+     "wind": 28.6,
+     "gust": 46.8,
+     "dir": 162,
+     "cloud": 60
+    },
+    "ukmo_seamless": {
+     "tmax": 19.1,
+     "tmin": 13.6,
+     "rain": 0.0,
+     "wind": 14.0,
+     "gust": 29.9,
+     "dir": 176,
+     "cloud": 50
+    }
+   },
+   "combined": {
+    "date": "2026-12-24",
+    "name": "Πέμπτη",
+    "tmax": 19,
+    "tmin": 14,
+    "rain": 0.1,
+    "wind": 26,
+    "gust": 44,
+    "dir": 159,
+    "dir_text": "Ν",
+    "bft": 4,
+    "gust_bft": 6,
+    "short": "Πέμ",
+    "cloud": 64,
+    "icon": "⛅",
+    "text": "Πιθανότητα ασθενούς βροχής. Θερμοκρασία από 14° έως 19°. Νότιος άνεμος 4 Μπφ (γύρω στα 26 km/h), με ριπές έως 44 km/h."
+   },
+   "weights_by_variable": {
+    "temperature": {
+     "ECMWF": 1.2102,
+     "GFS": 0.9537,
+     "ICON": 0.9201,
+     "ICON-EU": 0.9201,
+     "Météo-France": 1.0509,
+     "UK Met": 0.945
+    },
+    "wind": {
+     "ECMWF": 1.2335,
+     "GFS": 1.0677,
+     "ICON": 0.7719,
+     "ICON-EU": 0.7719,
+     "Météo-France": 0.9754,
+     "UK Met": 1.1797
+    },
+    "gust": {
+     "ECMWF": 1.2073,
+     "GFS": 0.8438,
+     "ICON": 0.7445,
+     "ICON-EU": 0.7445,
+     "Météo-France": 0.9801,
+     "UK Met": 1.4799
+    },
+    "rain": {
+     "ECMWF": 1.4672,
+     "GFS": 0.8496,
+     "ICON": 0.8475,
+     "ICON-EU": 0.8475,
+     "Météo-France": 1.0523,
+     "UK Met": 0.9359
+    }
+   }
   }
  ],
  "2026-12-25": [
@@ -342355,11 +342688,233 @@
      "UK Met": 0.9359
     }
    }
+  },
+  {
+   "captured_at": "2026-12-21T23:01:04.502380+00:00",
+   "lead_days": 3,
+   "models": {
+    "ecmwf_ifs025": {
+     "tmax": 16.6,
+     "tmin": 12.9,
+     "rain": 0.5,
+     "wind": 36.7,
+     "gust": 56.9,
+     "dir": 241,
+     "cloud": 15
+    },
+    "gfs_seamless": {
+     "tmax": 16.7,
+     "tmin": 11.7,
+     "rain": 0.1,
+     "wind": 11.8,
+     "gust": 27.4,
+     "dir": 352,
+     "cloud": 48
+    },
+    "icon_seamless": {
+     "tmax": 16.1,
+     "tmin": 14.3,
+     "rain": 4.8,
+     "wind": 34.9,
+     "gust": 62.6,
+     "dir": 233,
+     "cloud": 76
+    },
+    "icon_eu": {
+     "tmax": 16.1,
+     "tmin": 14.3,
+     "rain": 4.8,
+     "wind": 34.9,
+     "gust": 62.6,
+     "dir": 233,
+     "cloud": 76
+    },
+    "meteofrance_seamless": {
+     "tmax": 17.8,
+     "tmin": 13.9,
+     "rain": 2.8,
+     "wind": 28.7,
+     "gust": 47.2,
+     "dir": 231,
+     "cloud": 14
+    },
+    "ukmo_seamless": {
+     "tmax": 18.0,
+     "tmin": 9.3,
+     "rain": 0.0,
+     "wind": 11.2,
+     "gust": 24.5,
+     "dir": 190,
+     "cloud": 20
+    }
+   },
+   "combined": {
+    "date": "2026-12-25",
+    "name": "Παρασκευή",
+    "tmax": 17,
+    "tmin": 13,
+    "rain": 2.0,
+    "wind": 25,
+    "gust": 45,
+    "dir": 235,
+    "dir_text": "ΝΔ",
+    "bft": 4,
+    "gust_bft": 6,
+    "short": "Παρ",
+    "cloud": 34,
+    "icon": "🌦️",
+    "text": "Πιθανές τοπικές βροχές. Θερμοκρασία από 13° έως 17°. Νοτιοδυτικός άνεμος 4 Μπφ (γύρω στα 25 km/h), με ριπές έως 45 km/h."
+   },
+   "weights_by_variable": {
+    "temperature": {
+     "ECMWF": 1.2102,
+     "GFS": 0.9537,
+     "ICON": 0.9201,
+     "ICON-EU": 0.9201,
+     "Météo-France": 1.0509,
+     "UK Met": 0.945
+    },
+    "wind": {
+     "ECMWF": 1.2335,
+     "GFS": 1.0677,
+     "ICON": 0.7719,
+     "ICON-EU": 0.7719,
+     "Météo-France": 0.9754,
+     "UK Met": 1.1797
+    },
+    "gust": {
+     "ECMWF": 1.2073,
+     "GFS": 0.8438,
+     "ICON": 0.7445,
+     "ICON-EU": 0.7445,
+     "Météo-France": 0.9801,
+     "UK Met": 1.4799
+    },
+    "rain": {
+     "ECMWF": 1.4672,
+     "GFS": 0.8496,
+     "ICON": 0.8475,
+     "ICON-EU": 0.8475,
+     "Météo-France": 1.0523,
+     "UK Met": 0.9359
+    }
+   }
   }
  ],
  "2026-12-26": [
   {
    "captured_at": "2026-12-21T22:31:06.898451+00:00",
+   "lead_days": 4,
+   "models": {
+    "ecmwf_ifs025": {
+     "tmax": 15.7,
+     "tmin": 11.1,
+     "rain": 1.8,
+     "wind": 11.6,
+     "gust": 29.5,
+     "dir": 291,
+     "cloud": 62
+    },
+    "gfs_seamless": {
+     "tmax": 16.4,
+     "tmin": 10.4,
+     "rain": 0.0,
+     "wind": 22.9,
+     "gust": 21.2,
+     "dir": 342,
+     "cloud": 27
+    },
+    "icon_seamless": {
+     "tmax": 16.6,
+     "tmin": 13.0,
+     "rain": 0.9,
+     "wind": 13.7,
+     "gust": 27.7,
+     "dir": 252,
+     "cloud": 77
+    },
+    "icon_eu": {
+     "tmax": null,
+     "tmin": null,
+     "rain": null,
+     "wind": null,
+     "gust": null,
+     "dir": null,
+     "cloud": null
+    },
+    "meteofrance_seamless": {
+     "tmax": null,
+     "tmin": null,
+     "rain": null,
+     "wind": null,
+     "gust": null,
+     "dir": null,
+     "cloud": null
+    },
+    "ukmo_seamless": {
+     "tmax": 14.7,
+     "tmin": 8.4,
+     "rain": 6.9,
+     "wind": 10.1,
+     "gust": 21.2,
+     "dir": 10,
+     "cloud": 57
+    }
+   },
+   "combined": {
+    "date": "2026-12-26",
+    "name": "Σάββατο",
+    "tmax": 16,
+    "tmin": 11,
+    "rain": 2.4,
+    "wind": 14,
+    "gust": 25,
+    "dir": 320,
+    "dir_text": "ΒΔ",
+    "bft": 3,
+    "gust_bft": 4,
+    "short": "Σάβ",
+    "cloud": 55,
+    "icon": "🌦️",
+    "text": "Πιθανές τοπικές βροχές. Θερμοκρασία από 11° έως 16°. Βορειοδυτικός άνεμος 3 Μπφ (γύρω στα 14 km/h), με ριπές έως 25 km/h."
+   },
+   "weights_by_variable": {
+    "temperature": {
+     "ECMWF": 1.2102,
+     "GFS": 0.9537,
+     "ICON": 0.9201,
+     "ICON-EU": 0.9201,
+     "Météo-France": 1.0509,
+     "UK Met": 0.945
+    },
+    "wind": {
+     "ECMWF": 1.2335,
+     "GFS": 1.0677,
+     "ICON": 0.7719,
+     "ICON-EU": 0.7719,
+     "Météo-France": 0.9754,
+     "UK Met": 1.1797
+    },
+    "gust": {
+     "ECMWF": 1.2073,
+     "GFS": 0.8438,
+     "ICON": 0.7445,
+     "ICON-EU": 0.7445,
+     "Météo-France": 0.9801,
+     "UK Met": 1.4799
+    },
+    "rain": {
+     "ECMWF": 1.4672,
+     "GFS": 0.8496,
+     "ICON": 0.8475,
+     "ICON-EU": 0.8475,
+     "Météo-France": 1.0523,
+     "UK Met": 0.9359
+    }
+   }
+  },
+  {
+   "captured_at": "2026-12-21T23:01:04.502380+00:00",
    "lead_days": 4,
    "models": {
     "ecmwf_ifs025": {
