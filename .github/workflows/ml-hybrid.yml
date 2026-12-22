@@ -1,0 +1,39 @@
+name: Experimental hybrid AI evaluation
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 8 * * *'
+  push:
+    paths:
+      - '.github/workflows/ml-hybrid.yml'
+permissions:
+  contents: write
+concurrency:
+  group: atmospheric-archive
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: adaptive-weather-v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install scikit-learn herbie-data cfgrib eccodes
+      - run: |
+          git fetch origin main
+          git show origin/main:observations.json > observations.json
+          git show origin/main:predictions.json > predictions.json
+          python backfill_noaa.py
+          python build_ml_dataset.py
+          python ml_hybrid.py
+          git restore observations.json predictions.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add noaa_backfill ml_dataset.json ml_hybrid_results.json
+          git diff --cached --quiet || git commit -m "Refresh experimental AI dataset and evaluation"
+          git pull --rebase origin adaptive-weather-v2
+          git push origin HEAD:adaptive-weather-v2
