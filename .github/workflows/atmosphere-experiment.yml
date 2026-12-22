@@ -23,7 +23,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add atmosphere_history/
+          git add atmosphere_history/ atmosphere_extra/
           if ! git diff --cached --quiet; then
             git commit -m "Archive atmospheric forecast"
             git pull --rebase origin adaptive-weather-v2
