@@ -10,10 +10,14 @@ def main():
     root.mkdir(exist_ok=True)
     pattern = r":(?:(?:TMP|RH|UGRD|VGRD|VVEL|HGT):(?:925|850|700|500) mb|(?:PRMSL|PWAT|CAPE|CIN):|TMP:surface)"
     count = 0
-    for day in days[-3:]:
+    for day in days:
         valid = datetime.fromisoformat(day)
         for hour in (0,6,12,18):
             target = valid + timedelta(hours=hour)
+            path = root / (target.strftime('%Y%m%dT%H')+'Z.json')
+            if path.exists():
+                count += 1
+                continue
             init = target - timedelta(hours=24)
             h = Herbie(init, model="gfs", product="pgrb2.0p25", fxx=24, priority=["aws"])
             try:
