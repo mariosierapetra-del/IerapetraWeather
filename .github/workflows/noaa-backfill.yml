@@ -1,0 +1,35 @@
+name: NOAA GFS historical pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/noaa-backfill.yml'
+permissions:
+  contents: write
+concurrency:
+  group: atmospheric-archive
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: adaptive-weather-v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install herbie-data cfgrib eccodes
+      - run: |
+          git fetch origin main
+          git show origin/main:observations.json > observations.json
+          python backfill_noaa.py
+          git restore observations.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add noaa_backfill/
+          git diff --cached --quiet || git commit -m "Archive NOAA pilot forecasts"
+          git pull --rebase origin adaptive-weather-v2
+          git push origin HEAD:adaptive-weather-v2
