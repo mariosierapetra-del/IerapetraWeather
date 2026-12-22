@@ -1,0 +1,50 @@
+"""Build directional terrain features from public Copernicus GLO-30."""
+import json, math
+from pathlib import Path
+from urllib.request import urlopen
+from collections import defaultdict
+import numpy as np
+import rasterio
+from pyproj import Geod
+
+LAT,LON=35.0119,25.7423
+BASE="https://copernicus-dem-30m.s3.amazonaws.com"
+GEOD=Geod(ellps="WGS84")
+def build():
+    with urlopen(BASE+"/tileList.txt",timeout=60) as f:
+        tiles=set(f.read().decode().split())
+    points=defaultdict(list)
+    for bearing in range(0,360,5):
+        for d in range(250,50001,250):
+            lon,lat,_=GEOD.fwd(LON,LAT,bearing,d)
+            points[(math.floor(lat),math.floor(lon))].append((bearing,d,lon,lat))
+    points[(math.floor(LAT),math.floor(LON))].append((-1,0,LON,LAT))
+    rays=defaultdict(list)
+    for (lat,lon),group in points.items():
+        name=f"Copernicus_DSM_COG_10_{'N' if lat>=0 else 'S'}{abs(lat):02d}_00_{'E' if lon>=0 else 'W'}{abs(lon):03d}_00_DEM"
+        if name not in tiles and name+".tif" not in tiles:
+            # Missing tiles are not silently assumed to be ocean.
+            continue
+        with rasterio.open(f"{BASE}/{name}/{name}.tif") as src:
+            for (b,d,_,_),value in zip(group,src.sample([(p[2],p[3]) for p in group],masked=True)):
+                if not np.ma.is_masked(value[0]) and np.isfinite(value[0]):
+                    rays[b].append((d,float(value[0])))
+    if not rays[-1]: raise RuntimeError("Missing site elevation")
+    site=rays[-1][0][1]
+    sectors={}
+    for b in range(0,360,5):
+        ray=sorted(rays[b])
+        if len(ray)<200: continue
+        z=np.array([v for d,v in ray]); d=np.array([d for d,v in ray])
+        sectors[str(b)]={"barrier_m":float(max(0,z.max()-site)),"mean_relief_m":float(z.mean()-site),"horizon_deg":float(max(0,np.degrees(np.arctan2(z-site,d)).max())),"near_slope":float((z[3]-site)/d[3]),"positive_fraction":float(np.mean(z>2))}
+    if len(sectors)<72: raise RuntimeError(f"Incomplete DEM coverage: {len(sectors)}/72 rays; verify missing ocean tiles before proceeding")
+    Path("terrain_profile.json").write_text(json.dumps({"source":"Copernicus DEM GLO-30, DLR/Airbus, EU/ESA; AWS public 2021 release","site":[LAT,LON],"radius_m":50000,"sample_spacing_m":250,"site_elevation_m":site,"sectors":sectors},indent=2,allow_nan=False))
+def features(profile,u,v):
+    speed=math.hypot(u,v)
+    if speed<0.1: return [0.0]*5
+    bearing=math.degrees(math.atan2(-u,-v))%360
+    a=int(bearing//5)*5; w=(bearing-a)/5
+    s=profile["sectors"]
+    keys=("barrier_m","mean_relief_m","horizon_deg","near_slope","positive_fraction")
+    return [speed*((1-w)*s[str(a)][k]+w*s[str((a+5)%360)][k]) for k in keys]
+if __name__=="__main__": build()
