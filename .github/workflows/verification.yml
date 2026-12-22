@@ -1,0 +1,36 @@
+name: Independent weather verification
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 12 * * *'
+  push:
+    branches: [main]
+    paths: ['verify_weather.py', '.github/workflows/verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git show origin/adaptive-weather-v2:ml_dataset.json > ml_dataset.json
+          git show origin/adaptive-weather-v3:terrain_profile.json > terrain_profile.json
+          git show origin/adaptive-weather-v3:climatology.json > climatology.json
+          python -m pip install scikit-learn
+          python verify_weather.py
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weather-verification
+          path: |
+            verification.json
+            summary.md
+          retention-days: 60
