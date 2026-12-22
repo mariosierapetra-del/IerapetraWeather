@@ -1,0 +1,38 @@
+name: Experimental V3 evaluation
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 11 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ml-v3.yml']
+permissions:
+  contents: write
+concurrency:
+  group: v3-evaluation
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: adaptive-weather-v3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install scikit-learn numpy rasterio pyproj
+      - run: |
+          git fetch origin main adaptive-weather-v2
+          git show origin/adaptive-weather-v2:ml_dataset.json > ml_dataset.json
+          git show origin/main:predictions.json > predictions.json
+          python ml_hybrid.py
+          python ml_v3.py
+          git restore ml_dataset.json predictions.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ml_v3_results.json ml_hybrid_results.json
+          git diff --cached --quiet || git commit -m "Refresh V3 and V2 experimental evaluation"
+          git pull --rebase origin adaptive-weather-v3
+          git push origin HEAD:adaptive-weather-v3
