@@ -1,0 +1,31 @@
+name: Atmospheric archive experiment
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: atmospheric-archive
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: adaptive-weather-v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python collect_atmosphere.py
+      - name: Save atmospheric snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add atmosphere_history/
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive atmospheric forecast"
+            git pull --rebase origin adaptive-weather-v2
+            git push origin HEAD:adaptive-weather-v2
+          fi
