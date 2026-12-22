@@ -1,0 +1,27 @@
+name: Experimental ML pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ml-pilot.yml'
+permissions:
+  contents: write
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: adaptive-weather-v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install scikit-learn
+      - run: python ml_pilot.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ml_pilot_results.json
+          git diff --cached --quiet || git commit -m "Record experimental ML pilot results"
+          git pull --rebase origin adaptive-weather-v2
+          git push origin HEAD:adaptive-weather-v2
