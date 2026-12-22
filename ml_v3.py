@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from statistics import mean
+from terrain_dem import features as terrain_features
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import Ridge, LogisticRegression
@@ -20,6 +21,8 @@ def ridge(x,y):
     return make_pipeline(StandardScaler(),Ridge(alpha=20)).fit(x,y)
 
 def main():
+    terrain=load("terrain_profile.json")
+    if len(terrain["sectors"])!=72: raise ValueError("Incomplete terrain profile")
     rows=load("ml_dataset.json")
     preds=load("predictions.json")
     clim=load("climatology.json")["monthly_rain_mm"]
@@ -42,6 +45,7 @@ def main():
             month=int(r["date"][5:7])
             # Directional flow proxies, not measured terrain or resolved orographic uplift.
             x=[f[k] for k in keys]+[u,v,math.hypot(u,v),max(0,-v),max(0,v),b,max(vals.values())-min(vals.values())]+[float(g==k) for k in ("weak","north","south","west","east")]
+            x.extend(terrain_features(terrain,u,v))
             if target=="rain": x.append(clim[month-1])
             samples.append(dict(date=r["date"],x=x,b=b,y=y,g=g,vals=vals))
         results=[]
