@@ -51,7 +51,15 @@ def build():
         if len(ray)<200: continue
         z=np.array([v for d,v in ray]); d=np.array([d for d,v in ray])
         sectors[str(b)]={"barrier_m":float(max(0,z.max()-site)),"mean_relief_m":float(z.mean()-site),"horizon_deg":float(max(0,np.degrees(np.arctan2(z-site,d)).max())),"near_slope":float((z[3]-site)/d[3]),"positive_fraction":float(np.mean(z>2))}
-    if len(sectors)<72: raise RuntimeError(f"Incomplete DEM coverage: {len(sectors)}/72 rays; verify missing ocean tiles before proceeding")
+    if len(sectors)<72:
+        for b in range(0,360,5):
+            if str(b) in sectors: continue
+            present={d for d,z in rays[b]}
+            for d in range(250,50001,250):
+                if d not in present:
+                    lon,lat,_=GEOD.fwd(LON,LAT,b,d)
+                    print(f"Missing DEM: bearing={b} distance={d} lat={lat:.6f} lon={lon:.6f}",flush=True)
+        raise RuntimeError(f"Incomplete DEM coverage: {len(sectors)}/72 rays; verify missing ocean tiles before proceeding")
     Path("terrain_profile.json").write_text(json.dumps({"source":"Copernicus DEM GLO-30, DLR/Airbus, EU/ESA; AWS public 2021 release","site":[LAT,LON],"radius_m":50000,"sample_spacing_m":250,"site_elevation_m":site,"ocean_filled_samples":ocean_filled,"sectors":sectors},indent=2,allow_nan=False))
 def features(profile,u,v):
     speed=math.hypot(u,v)
