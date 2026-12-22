@@ -43,6 +43,15 @@ def build():
                 elif b>=0 and ocean(x,y):
                     rays[b].append((d,0.0))
                     ocean_filled+=1
+    # Recover isolated raster-edge gaps using adjacent valid DEM samples.
+    interpolated=[]
+    for b in range(0,360,5):
+        known=dict(rays[b])
+        for d in range(500,50000,250):
+            if d not in known and d-250 in known and d+250 in known:
+                z=(known[d-250]+known[d+250])/2
+                rays[b].append((d,z))
+                interpolated.append({"bearing":b,"distance_m":d,"method":"linear_between_valid_neighbors","elevation_m":z})
     if not rays[-1]: raise RuntimeError("Missing site elevation")
     site=rays[-1][0][1]
     sectors={}
@@ -60,7 +69,7 @@ def build():
                     lon,lat,_=GEOD.fwd(LON,LAT,b,d)
                     print(f"Missing DEM: bearing={b} distance={d} lat={lat:.6f} lon={lon:.6f}",flush=True)
         raise RuntimeError(f"Incomplete DEM coverage: {len(sectors)}/72 rays; verify missing ocean tiles before proceeding")
-    Path("terrain_profile.json").write_text(json.dumps({"source":"Copernicus DEM GLO-30, DLR/Airbus, EU/ESA; AWS public 2021 release","site":[LAT,LON],"radius_m":50000,"sample_spacing_m":250,"site_elevation_m":site,"ocean_filled_samples":ocean_filled,"sectors":sectors},indent=2,allow_nan=False))
+    Path("terrain_profile.json").write_text(json.dumps({"source":"Copernicus DEM GLO-30, DLR/Airbus, EU/ESA; AWS public 2021 release","site":[LAT,LON],"radius_m":50000,"sample_spacing_m":250,"site_elevation_m":site,"interpolated_samples":interpolated,"ocean_filled_samples":ocean_filled,"sectors":sectors},indent=2,allow_nan=False))
 def features(profile,u,v):
     speed=math.hypot(u,v)
     if speed<0.1: return [0.0]*5
