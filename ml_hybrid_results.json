@@ -1,0 +1,32 @@
+{
+  "tmax": {
+    "samples": 14,
+    "test_days": 6,
+    "hybrid_mae": 0.46200516068611996,
+    "equal_ensemble_mae": 0.38055555555555526
+  },
+  "tmin": {
+    "samples": 14,
+    "test_days": 6,
+    "hybrid_mae": 1.6186081785864908,
+    "equal_ensemble_mae": 1.5888888888888886
+  },
+  "rain": {
+    "samples": 14,
+    "test_days": 6,
+    "hybrid_mae": 1.3801385530618713,
+    "equal_ensemble_mae": 0.2833333333333333
+  },
+  "wind_mean": {
+    "samples": 14,
+    "test_days": 6,
+    "hybrid_mae": 5.1606675007227265,
+    "equal_ensemble_mae": 5.344444444444444
+  },
+  "gust": {
+    "samples": 14,
+    "test_days": 6,
+    "hybrid_mae": 9.589124317738563,
+    "equal_ensemble_mae": 8.63888888888889
+  }
+}
