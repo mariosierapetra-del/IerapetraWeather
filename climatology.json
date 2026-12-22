@@ -1,0 +1,34 @@
+{
+  "source": "RECORDS_STATIONS_METEO_2006-2025.xlsx",
+  "station": "Ierapetra",
+  "period": "2008-2025",
+  "monthly_rain_mm": [
+    76.029,
+    60.165,
+    35.067,
+    14.4,
+    9.822,
+    3.556,
+    0.033,
+    0.6,
+    15.667,
+    32.311,
+    37.122,
+    81.544
+  ],
+  "sample_years": [
+    17,
+    17,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
+  ],
+  "note": "Monthly totals averaged across available years; not daily observations."
+}
