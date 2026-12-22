@@ -1,0 +1,525 @@
+{
+  "source": "Copernicus DEM GLO-30, DLR/Airbus, EU/ESA; AWS public 2021 release",
+  "site": [
+    35.0119,
+    25.7423
+  ],
+  "radius_m": 50000,
+  "sample_spacing_m": 250,
+  "site_elevation_m": 10.652355194091797,
+  "interpolated_samples": [
+    {
+      "bearing": 70,
+      "distance_m": 25000,
+      "method": "linear_between_valid_neighbors",
+      "elevation_m": 726.5938415527344
+    }
+  ],
+  "ocean_filled_samples": 5,
+  "sectors": {
+    "0": {
+      "barrier_m": 645.4011726379395,
+      "mean_relief_m": 68.79599874526262,
+      "horizon_deg": 4.91838510611053,
+      "near_slope": 0.014000656127929688,
+      "positive_fraction": 0.395
+    },
+    "5": {
+      "barrier_m": 659.625171661377,
+      "mean_relief_m": 44.776584877967835,
+      "horizon_deg": 5.026232096176206,
+      "near_slope": 0.011613954544067382,
+      "positive_fraction": 0.25
+    },
+    "10": {
+      "barrier_m": 554.4079475402832,
+      "mean_relief_m": 45.22668142259121,
+      "horizon_deg": 4.344116726569229,
+      "near_slope": 0.008664180755615234,
+      "positive_fraction": 0.245
+    },
+    "15": {
+      "barrier_m": 515.4355354309082,
+      "mean_relief_m": 42.365404629707335,
+      "horizon_deg": 3.8367708193671306,
+      "near_slope": 0.007961725234985352,
+      "positive_fraction": 0.245
+    },
+    "20": {
+      "barrier_m": 442.2175178527832,
+      "mean_relief_m": 29.509600801467897,
+      "horizon_deg": 3.1639297626813705,
+      "near_slope": 0.00791005516052246,
+      "positive_fraction": 0.24
+    },
+    "25": {
+      "barrier_m": 493.6394844055176,
+      "mean_relief_m": 29.092076067924502,
+      "horizon_deg": 3.323732439225708,
+      "near_slope": 0.00745352554321289,
+      "positive_fraction": 0.25
+    },
+    "30": {
+      "barrier_m": 349.0513801574707,
+      "mean_relief_m": 22.94595941156149,
+      "horizon_deg": 2.3587164713106743,
+      "near_slope": 0.0072088947296142574,
+      "positive_fraction": 0.255
+    },
+    "35": {
+      "barrier_m": 210.04486465454102,
+      "mean_relief_m": 23.109889638423923,
+      "horizon_deg": 1.850845826280475,
+      "near_slope": 0.0068664073944091795,
+      "positive_fraction": 0.375
+    },
+    "40": {
+      "barrier_m": 689.0986824035645,
+      "mean_relief_m": 66.56098618507386,
+      "horizon_deg": 1.9733416762906237,
+      "near_slope": 0.007130989074707031,
+      "positive_fraction": 0.485
+    },
+    "45": {
+      "barrier_m": 617.976734161377,
+      "mean_relief_m": 122.86128723621368,
+      "horizon_deg": 2.4480078847076747,
+      "near_slope": 0.006136058807373047,
+      "positive_fraction": 0.58
+    },
+    "50": {
+      "barrier_m": 1162.1461067199707,
+      "mean_relief_m": 304.98612349152563,
+      "horizon_deg": 3.579852586240028,
+      "near_slope": 0.004243874549865722,
+      "positive_fraction": 0.755
+    },
+    "55": {
+      "barrier_m": 1178.5375862121582,
+      "mean_relief_m": 412.3359558391571,
+      "horizon_deg": 4.537483863323376,
+      "near_slope": 0.0017315292358398438,
+      "positive_fraction": 0.825
+    },
+    "60": {
+      "barrier_m": 1372.7401008605957,
+      "mean_relief_m": 436.2890790748596,
+      "horizon_deg": 5.408171727999568,
+      "near_slope": 0.0018063087463378905,
+      "positive_fraction": 0.895
+    },
+    "65": {
+      "barrier_m": 972.0544319152832,
+      "mean_relief_m": 446.2148549938202,
+      "horizon_deg": 5.684378337971513,
+      "near_slope": 0.0018977184295654297,
+      "positive_fraction": 1.0
+    },
+    "70": {
+      "barrier_m": 743.382495880127,
+      "mean_relief_m": 395.0023418521881,
+      "horizon_deg": 4.110951823661576,
+      "near_slope": 0.0005912742614746094,
+      "positive_fraction": 1.0
+    },
+    "75": {
+      "barrier_m": 744.302417755127,
+      "mean_relief_m": 336.41737236499785,
+      "horizon_deg": 3.1590744812546254,
+      "near_slope": -0.0013632879257202148,
+      "positive_fraction": 1.0
+    },
+    "80": {
+      "barrier_m": 747.117603302002,
+      "mean_relief_m": 274.60075402736663,
+      "horizon_deg": 2.5851917463013674,
+      "near_slope": -0.0017798299789428711,
+      "positive_fraction": 0.975
+    },
+    "85": {
+      "barrier_m": 626.4576301574707,
+      "mean_relief_m": 171.9067077308893,
+      "horizon_deg": 1.5472595329033718,
+      "near_slope": -0.0023370065689086914,
+      "positive_fraction": 0.675
+    },
+    "90": {
+      "barrier_m": 148.67265701293945,
+      "mean_relief_m": 6.262113262414932,
+      "horizon_deg": 1.3731054899403812,
+      "near_slope": -0.004237706661224365,
+      "positive_fraction": 0.28
+    },
+    "95": {
+      "barrier_m": 73.42984390258789,
+      "mean_relief_m": -6.16890715956688,
+      "horizon_deg": 1.35756136371329,
+      "near_slope": -0.005161191940307617,
+      "positive_fraction": 0.145
+    },
+    "100": {
+      "barrier_m": 67.10400009155273,
+      "mean_relief_m": -6.952703744769096,
+      "horizon_deg": 1.5375412168541036,
+      "near_slope": -0.006843383312225342,
+      "positive_fraction": 0.135
+    },
+    "105": {
+      "barrier_m": 45.23314666748047,
+      "mean_relief_m": -8.274697746038438,
+      "horizon_deg": 0.9423398946973491,
+      "near_slope": -0.0015489711761474609,
+      "positive_fraction": 0.11
+    },
+    "110": {
+      "barrier_m": 23.505592346191406,
+      "mean_relief_m": -9.617265064716339,
+      "horizon_deg": 0.5985432199134423,
+      "near_slope": -0.008802643299102783,
+      "positive_fraction": 0.06
+    },
+    "115": {
+      "barrier_m": 11.31651496887207,
+      "mean_relief_m": -10.50736025929451,
+      "horizon_deg": 0.21612849039068951,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.01
+    },
+    "120": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.632572005987168,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.005
+    },
+    "125": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.635081332921981,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.005
+    },
+    "130": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.635081332921981,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.005
+    },
+    "135": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.641378154754639,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.005
+    },
+    "140": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.641378154754639,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.005
+    },
+    "145": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.643663147687912,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.0
+    },
+    "150": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.644830127954483,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.0
+    },
+    "155": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.652355194091797,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.0
+    },
+    "160": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.652355194091797,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.0
+    },
+    "165": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.652355194091797,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.0
+    },
+    "170": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.652355194091797,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.0
+    },
+    "175": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.643313377499581,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.0
+    },
+    "180": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.608512544631958,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.01
+    },
+    "185": {
+      "barrier_m": 3.2467517852783203,
+      "mean_relief_m": -10.528616340979934,
+      "horizon_deg": 0.01261187602837734,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.015
+    },
+    "190": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.52360057771206,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.02
+    },
+    "195": {
+      "barrier_m": 8.141363143920898,
+      "mean_relief_m": -10.319573370292783,
+      "horizon_deg": 0.24441787499827144,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.03
+    },
+    "200": {
+      "barrier_m": 0.06993293762207031,
+      "mean_relief_m": -10.516185498833657,
+      "horizon_deg": 0.016027448280736645,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.02
+    },
+    "205": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.614419918954372,
+      "horizon_deg": 0.0,
+      "near_slope": -0.010652355194091797,
+      "positive_fraction": 0.005
+    },
+    "210": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.531610097885132,
+      "horizon_deg": 0.0,
+      "near_slope": -0.0036664648056030274,
+      "positive_fraction": 0.02
+    },
+    "215": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.520466573238373,
+      "horizon_deg": 0.0,
+      "near_slope": -0.003934573173522949,
+      "positive_fraction": 0.02
+    },
+    "220": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.547668907642365,
+      "horizon_deg": 0.0,
+      "near_slope": -0.0057597622871398925,
+      "positive_fraction": 0.02
+    },
+    "225": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.538459644317626,
+      "horizon_deg": 0.0,
+      "near_slope": -0.005159265518188476,
+      "positive_fraction": 0.02
+    },
+    "230": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.516390191316605,
+      "horizon_deg": 0.0,
+      "near_slope": -0.0071417510509490965,
+      "positive_fraction": 0.02
+    },
+    "235": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.52294090270996,
+      "horizon_deg": 0.0,
+      "near_slope": -0.007637820243835449,
+      "positive_fraction": 0.02
+    },
+    "240": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.5233666741848,
+      "horizon_deg": 0.0,
+      "near_slope": -0.009302756547927856,
+      "positive_fraction": 0.02
+    },
+    "245": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.508891167640686,
+      "horizon_deg": 0.0,
+      "near_slope": -0.005248946189880371,
+      "positive_fraction": 0.025
+    },
+    "250": {
+      "barrier_m": 0.0,
+      "mean_relief_m": -10.459021937847137,
+      "horizon_deg": 0.0,
+      "near_slope": -0.0003262786865234375,
+      "positive_fraction": 0.025
+    },
+    "255": {
+      "barrier_m": 0.8582563400268555,
+      "mean_relief_m": -10.409289292097093,
+      "horizon_deg": 0.19669709136274474,
+      "near_slope": -0.0005651454925537109,
+      "positive_fraction": 0.03
+    },
+    "260": {
+      "barrier_m": 0.8582563400268555,
+      "mean_relief_m": -10.379458122253418,
+      "horizon_deg": 0.19669709136274474,
+      "near_slope": -0.0011392583847045898,
+      "positive_fraction": 0.035
+    },
+    "265": {
+      "barrier_m": 902.7000007629395,
+      "mean_relief_m": 96.44808155119419,
+      "horizon_deg": 1.0579627971318855,
+      "near_slope": -0.003838118076324463,
+      "positive_fraction": 0.435
+    },
+    "270": {
+      "barrier_m": 610.7202644348145,
+      "mean_relief_m": 242.99453837424517,
+      "horizon_deg": 1.2713819948208334,
+      "near_slope": -0.0040533428192138675,
+      "positive_fraction": 0.93
+    },
+    "275": {
+      "barrier_m": 696.4985237121582,
+      "mean_relief_m": 287.201254581213,
+      "horizon_deg": 1.6623011821048388,
+      "near_slope": -0.0008846073150634765,
+      "positive_fraction": 1.0
+    },
+    "280": {
+      "barrier_m": 1289.3915901184082,
+      "mean_relief_m": 467.28296065092087,
+      "horizon_deg": 3.832026492428753,
+      "near_slope": 4.115009307861328e-05,
+      "positive_fraction": 1.0
+    },
+    "285": {
+      "barrier_m": 1737.7900276184082,
+      "mean_relief_m": 565.298446764946,
+      "horizon_deg": 4.621025662940991,
+      "near_slope": 0.0009687223434448242,
+      "positive_fraction": 1.0
+    },
+    "290": {
+      "barrier_m": 2106.741199493408,
+      "mean_relief_m": 653.6014972400666,
+      "horizon_deg": 4.58854138204759,
+      "near_slope": 0.003912336349487304,
+      "positive_fraction": 1.0
+    },
+    "295": {
+      "barrier_m": 1850.7822151184082,
+      "mean_relief_m": 671.5509055805206,
+      "horizon_deg": 4.130409678380347,
+      "near_slope": 0.011746238708496094,
+      "positive_fraction": 1.0
+    },
+    "300": {
+      "barrier_m": 2057.738025665283,
+      "mean_relief_m": 761.2932023477555,
+      "horizon_deg": 5.070609297576146,
+      "near_slope": 0.0143386173248291,
+      "positive_fraction": 1.0
+    },
+    "305": {
+      "barrier_m": 1634.5556526184082,
+      "mean_relief_m": 687.2470618009568,
+      "horizon_deg": 4.732300589744545,
+      "near_slope": 0.015669286727905272,
+      "positive_fraction": 1.0
+    },
+    "310": {
+      "barrier_m": 1340.1143684387207,
+      "mean_relief_m": 559.2678477144241,
+      "horizon_deg": 4.317605787505563,
+      "near_slope": 0.015903602600097655,
+      "positive_fraction": 1.0
+    },
+    "315": {
+      "barrier_m": 1448.9366340637207,
+      "mean_relief_m": 650.841845293045,
+      "horizon_deg": 4.4783149939522655,
+      "near_slope": 0.017364164352416993,
+      "positive_fraction": 1.0
+    },
+    "320": {
+      "barrier_m": 1531.7592658996582,
+      "mean_relief_m": 548.6172668504715,
+      "horizon_deg": 3.8637302996408533,
+      "near_slope": 0.017092041015625,
+      "positive_fraction": 0.81
+    },
+    "325": {
+      "barrier_m": 1378.9714241027832,
+      "mean_relief_m": 439.06351155757903,
+      "horizon_deg": 3.343989392434373,
+      "near_slope": 0.01821479797363281,
+      "positive_fraction": 0.775
+    },
+    "330": {
+      "barrier_m": 868.0085945129395,
+      "mean_relief_m": 279.67796473503114,
+      "horizon_deg": 3.3963148196623387,
+      "near_slope": 0.017916839599609376,
+      "positive_fraction": 0.765
+    },
+    "335": {
+      "barrier_m": 562.0737190246582,
+      "mean_relief_m": 203.48182056427,
+      "horizon_deg": 3.8183596263186197,
+      "near_slope": 0.017088352203369142,
+      "positive_fraction": 0.75
+    },
+    "340": {
+      "barrier_m": 616.1994514465332,
+      "mean_relief_m": 181.251164021492,
+      "horizon_deg": 3.819307766957006,
+      "near_slope": 0.017555606842041015,
+      "positive_fraction": 0.755
+    },
+    "345": {
+      "barrier_m": 684.6058235168457,
+      "mean_relief_m": 193.47569311141967,
+      "horizon_deg": 4.574192202528415,
+      "near_slope": 0.0179560604095459,
+      "positive_fraction": 0.75
+    },
+    "350": {
+      "barrier_m": 643.295581817627,
+      "mean_relief_m": 177.09229801177977,
+      "horizon_deg": 5.251209646203529,
+      "near_slope": 0.017305351257324218,
+      "positive_fraction": 0.745
+    },
+    "355": {
+      "barrier_m": 667.0956916809082,
+      "mean_relief_m": 108.85907693505287,
+      "horizon_deg": 5.17365800084503,
+      "near_slope": 0.015726900100708006,
+      "positive_fraction": 0.535
+    }
+  }
+}
