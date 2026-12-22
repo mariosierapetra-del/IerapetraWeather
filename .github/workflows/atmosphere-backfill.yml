@@ -1,0 +1,36 @@
+name: Atmospheric historical backfill
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/atmosphere-backfill.yml'
+permissions:
+  contents: write
+concurrency:
+  group: atmospheric-archive
+  cancel-in-progress: false
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: adaptive-weather-v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git fetch origin main
+          git show origin/main:observations.json > observations.json
+          python backfill_atmosphere.py
+          git restore observations.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add atmosphere_backfill/
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive historical atmospheric predictors"
+            git pull --rebase origin adaptive-weather-v2
+            git push origin HEAD:adaptive-weather-v2
+          fi
