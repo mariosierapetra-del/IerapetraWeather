@@ -1,0 +1,28 @@
+name: V3 terrain acquisition
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v3-terrain.yml']
+permissions:
+  contents: write
+jobs:
+  terrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: adaptive-weather-v3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy rasterio pyproj
+      - run: python terrain_dem.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add terrain_profile.json
+          git diff --cached --quiet || git commit -m "Store Copernicus directional terrain profile"
+          git pull --rebase origin adaptive-weather-v3
+          git push origin HEAD:adaptive-weather-v3
