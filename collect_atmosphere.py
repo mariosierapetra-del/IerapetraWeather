@@ -12,6 +12,34 @@ FIELDS = (
     "wind_direction_850hPa", "wind_speed_700hPa",
     "wind_direction_700hPa",
 )
+EXTRA_FIELDS = ("vertical_velocity_700hPa", "vertical_velocity_500hPa",
+    "relative_humidity_925hPa", "relative_humidity_500hPa",
+    "total_column_integrated_water_vapour", "convective_inhibition",
+    "sea_surface_temperature")
+REGION = {"north": (35.65,25.74), "south": (34.55,25.74),
+          "west": (35.01,24.85), "east": (35.01,26.45),
+          "local": (LAT,LON)}
+def collect_extra(captured):
+    root = Path("atmosphere_extra") / captured.strftime("%Y-%m-%dT%H%M%SZ")
+    root.mkdir(parents=True, exist_ok=True)
+    for name,(lat,lon) in REGION.items():
+        fields = EXTRA_FIELDS + (FIELDS if name != "local" else ())
+        for field in fields:
+            try:
+                params = dict(latitude=lat, longitude=lon, hourly=field,
+                    models="gfs_seamless", timezone="GMT", forecast_days=5)
+                if field == "sea_surface_temperature":
+                    params["cell_selection"] = "sea"
+                data = get("https://api.open-meteo.com/v1/forecast?" + urlencode(params))
+                h = data["hourly"]
+                if not any(v is not None for v in h[field]):
+                    raise ValueError("No values")
+                (root / (name+"_"+field+".json")).write_text(json.dumps({
+                    "captured_at":captured.isoformat(), "model":"gfs_seamless",
+                    "requested_coordinates":[lat,lon], "data":data}, separators=(",",":")))
+            except Exception as exc:
+                print(name,field,"unavailable:",exc,flush=True)
+
 def main():
     captured = datetime.now(timezone.utc)
     params = dict(latitude=LAT, longitude=LON, hourly=",".join(FIELDS),
@@ -34,5 +62,6 @@ def main():
         hourly=hourly), separators=(",",":"))+"\n")
     tmp.replace(path)
     print(path)
+    collect_extra(captured)
 if __name__ == "__main__":
     main()
