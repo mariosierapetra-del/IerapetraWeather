@@ -22,20 +22,20 @@
   "wind": {
     "samples": 16,
     "mae": {
-      "ecmwf_ifs025": 4.525,
-      "gfs_seamless": 4.28125,
-      "icon_seamless": 6.7,
-      "icon_eu": 6.7,
-      "meteofrance_seamless": 5.3875,
-      "ukmo_seamless": 4.09375
+      "ecmwf_ifs025": 4.5375,
+      "gfs_seamless": 4.29375,
+      "icon_seamless": 6.7125,
+      "icon_eu": 6.7125,
+      "meteofrance_seamless": 5.4,
+      "ukmo_seamless": 4.10625
     },
     "weights": {
-      "ecmwf_ifs025": 1.0923343027933514,
-      "gfs_seamless": 1.1347233951405562,
-      "icon_seamless": 0.8192507270950137,
-      "icon_eu": 0.8192507270950137,
-      "meteofrance_seamless": 0.9648028867311835,
-      "ukmo_seamless": 1.169637961144881
+      "ecmwf_ifs025": 1.0921965793732085,
+      "gfs_seamless": 1.1344961489815055,
+      "icon_seamless": 0.8195391836616758,
+      "icon_eu": 0.8195391836616758,
+      "meteofrance_seamless": 0.9648966402232904,
+      "ukmo_seamless": 1.1693322640986448
     },
     "blend": 0.8
   },
