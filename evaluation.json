@@ -1,82 +1,82 @@
 {
   "temperature": {
-    "samples": 15,
+    "samples": 16,
     "mae": {
-      "ecmwf_ifs025": 1.3599999999999999,
-      "gfs_seamless": 1.5399999999999998,
-      "icon_seamless": 1.3066666666666662,
-      "icon_eu": 1.3066666666666662,
-      "meteofrance_seamless": 1.3299999999999996,
-      "ukmo_seamless": 1.9066666666666665
+      "ecmwf_ifs025": 1.35625,
+      "gfs_seamless": 1.559375,
+      "icon_seamless": 1.2937499999999997,
+      "icon_eu": 1.2937499999999997,
+      "meteofrance_seamless": 1.3812499999999996,
+      "ukmo_seamless": 1.903125
     },
     "weights": {
-      "ecmwf_ifs025": 1.041657276468696,
-      "gfs_seamless": 0.9497463403096933,
-      "icon_seamless": 1.0724073067703552,
-      "icon_eu": 1.0724073067703552,
-      "meteofrance_seamless": 1.058733625263265,
-      "ukmo_seamless": 0.805048144417635
+      "ecmwf_ifs025": 1.0470848198394704,
+      "gfs_seamless": 0.9438063474729065,
+      "icon_seamless": 1.083568611471508,
+      "icon_eu": 1.083568611471508,
+      "meteofrance_seamless": 1.0331700714030658,
+      "ukmo_seamless": 0.8088015383415414
     },
-    "blend": 0.75
+    "blend": 0.8
   },
   "wind": {
-    "samples": 15,
+    "samples": 16,
     "mae": {
-      "ecmwf_ifs025": 4.466666666666667,
-      "gfs_seamless": 4.2,
-      "icon_seamless": 6.613333333333333,
-      "icon_eu": 6.613333333333333,
-      "meteofrance_seamless": 5.140000000000001,
-      "ukmo_seamless": 4.16
+      "ecmwf_ifs025": 4.525,
+      "gfs_seamless": 4.28125,
+      "icon_seamless": 6.7,
+      "icon_eu": 6.7,
+      "meteofrance_seamless": 5.3875,
+      "ukmo_seamless": 4.09375
     },
     "weights": {
-      "ecmwf_ifs025": 1.090901573275121,
-      "gfs_seamless": 1.1378220710503948,
-      "icon_seamless": 0.8190205310192471,
-      "icon_eu": 0.8190205310192471,
-      "meteofrance_seamless": 0.9880247675787743,
-      "ukmo_seamless": 1.1452105260572156
+      "ecmwf_ifs025": 1.0923343027933514,
+      "gfs_seamless": 1.1347233951405562,
+      "icon_seamless": 0.8192507270950137,
+      "icon_eu": 0.8192507270950137,
+      "meteofrance_seamless": 0.9648028867311835,
+      "ukmo_seamless": 1.169637961144881
     },
-    "blend": 0.75
+    "blend": 0.8
   },
   "gust": {
-    "samples": 15,
+    "samples": 16,
     "mae": {
-      "ecmwf_ifs025": 10.833333333333332,
-      "gfs_seamless": 15.3,
-      "icon_seamless": 15.086666666666668,
-      "icon_eu": 15.086666666666668,
-      "meteofrance_seamless": 11.673333333333334,
-      "ukmo_seamless": 7.386666666666666
+      "ecmwf_ifs025": 10.568749999999998,
+      "gfs_seamless": 15.493749999999999,
+      "icon_seamless": 14.73125,
+      "icon_eu": 14.73125,
+      "meteofrance_seamless": 11.712499999999999,
+      "ukmo_seamless": 7.506249999999999
     },
     "weights": {
-      "ecmwf_ifs025": 1.08113734873122,
-      "gfs_seamless": 0.8019997673632362,
-      "icon_seamless": 0.8120130301629334,
-      "icon_eu": 0.8120130301629334,
-      "meteofrance_seamless": 1.014719354611213,
-      "ukmo_seamless": 1.4781174689684646
+      "ecmwf_ifs025": 1.0989723204548008,
+      "gfs_seamless": 0.7895796128740994,
+      "icon_seamless": 0.8255634428220412,
+      "icon_eu": 0.8255634428220412,
+      "meteofrance_seamless": 1.007307810590066,
+      "ukmo_seamless": 1.4530133704369523
     },
-    "blend": 0.75
+    "blend": 0.8
   },
   "rain": {
-    "samples": 15,
+    "samples": 16,
     "mae": {
-      "ecmwf_ifs025": 1.26,
-      "gfs_seamless": 1.9,
-      "icon_seamless": 1.5733333333333335,
-      "icon_eu": 1.5733333333333335,
-      "meteofrance_seamless": 1.4,
-      "ukmo_seamless": 2.1133333333333337
+      "ecmwf_ifs025": 1.225,
+      "gfs_seamless": 1.8187499999999999,
+      "icon_seamless": 1.51875,
+      "icon_eu": 1.51875,
+      "meteofrance_seamless": 1.3125,
+      "ukmo_seamless": 1.9812500000000002
     },
     "weights": {
-      "ecmwf_ifs025": 1.1926372049110017,
-      "gfs_seamless": 0.8746006169347345,
-      "icon_seamless": 1.0123994279630366,
-      "icon_eu": 1.0123994279630366,
-      "meteofrance_seamless": 1.1047586740228224,
-      "ukmo_seamless": 0.8032046482053682
+      "ecmwf_ifs025": 1.1765047571928442,
+      "gfs_seamless": 0.8752434312270218,
+      "icon_seamless": 1.0053105665177247,
+      "icon_eu": 1.0053105665177247,
+      "meteofrance_seamless": 1.1197079758111206,
+      "ukmo_seamless": 0.8179227027335642
     },
-    "blend": 0.75
+    "blend": 0.8
   }
 }
