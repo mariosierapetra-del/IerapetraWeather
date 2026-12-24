@@ -1,0 +1,63 @@
+name: Daily forecast evaluation integrity audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 13 * * *'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch evaluation branches
+        run: git fetch origin main adaptive-weather-v2 adaptive-weather-v3
+      - name: Validate historical data and experimental evaluations
+        shell: bash
+        run: |
+          set -euo pipefail
+          git show origin/main:predictions.json > /tmp/predictions.json
+          git show origin/main:observations.json > /tmp/observations.json
+          git show origin/adaptive-weather-v2:ml_hybrid_results.json > /tmp/v2.json
+          git show origin/adaptive-weather-v3:ml_v3_results.json > /tmp/v3.json
+          python - <<'PY'
+          import json, math
+          from datetime import date, timedelta, datetime
+          from pathlib import Path
+          def read(name): return json.loads(Path('/tmp/'+name+'.json').read_text())
+          predictions, observations, v2, v3 = (read(n) for n in ('predictions','observations','v2','v3'))
+          today = datetime.now().astimezone().date()
+          errors=[]
+          common = sorted(set(predictions) & set(observations))
+          valid=[]
+          for d in common:
+              p=predictions[d]
+              try:
+                  stamp=datetime.fromisoformat(p['captured_at'])
+                  if stamp.tzinfo is None or stamp.date() >= date.fromisoformat(d):
+                      continue
+                  if len(p.get('models',{})) != 6: continue
+                  if observations[d].get('rain') is None: continue
+                  valid.append(d)
+              except (KeyError,TypeError,ValueError): continue
+          if len(valid)<7: errors.append(f'Only {len(valid)} valid paired days (minimum 7)')
+          if not valid or date.fromisoformat(valid[-1]) < today-timedelta(days=3):
+              errors.append(f'Paired history stale; latest={valid[-1] if valid else "none"}')
+          for version, report, field in [('V2',v2,'hybrid_mae'),('V3',v3,'v3_mae')]:
+              for metric in ('tmax','tmin','rain','wind_mean','gust'):
+                  entry=report.get(metric,{})
+                  if not isinstance(entry.get(field),(int,float)) or not math.isfinite(entry[field]):
+                      errors.append(f'{version} {metric}: missing/invalid MAE')
+                  if entry.get('test_days',0)<1: errors.append(f'{version} {metric}: no test days')
+              if version=='V3':
+                  days=report.get('rain',{}).get('days',[])
+                  last=max((d['date'] for d in days),default=None)
+                  if not last or date.fromisoformat(last)<today-timedelta(days=3):
+                      errors.append(f'V3 evaluation stale: {last}')
+          print(f'Paired valid days: {len(valid)}; latest: {valid[-1] if valid else "none"}')
+          print(f'V2 rain MAE: {v2.get("rain",{}).get("hybrid_mae")}; V3 rain MAE: {v3.get("rain",{}).get("v3_mae")}')
+          if errors:
+              for error in errors: print('::error::'+error)
+              raise SystemExit(1)
+          print('PASS: history and evaluation integrity checks')
+          PY
