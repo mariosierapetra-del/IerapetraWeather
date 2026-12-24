@@ -157,8 +157,9 @@ html:has(#emy-dialog[open]){overflow:hidden}
   const now=Date.now(), groups=new Map();
   active=[];
   clearTimeout(timer);
-  let next=Date.parse(data?.updated)+3600000;
-  if(next>now)for(const a of data.alerts){
+  // Feed age is informational. An updated list can withdraw an alert before its end.
+  let next=Infinity;
+  for(const a of data?.alerts ?? []){
    const start=Date.parse(a.start),end=Date.parse(a.end),level=Number(a.level);
    if(!(end>now && end>start && colors[level]))continue;
    next=Math.min(next,end,start>now?start:Infinity);
@@ -176,7 +177,7 @@ html:has(#emy-dialog[open]){overflow:hidden}
   }
   box.hidden=!active.length;
   if(box.hidden){modal.close();return}
-  timer=setTimeout(render,next-now+50);
+  timer=setTimeout(render,Math.min(next-now+50,2147483647));
   const sorted=[...groups.values()].sort((a,b)=>b.level-a.level||a.start-b.start);
   const [label,color]=colors[sorted[0].level];
   for(const el of [bar,modal])el.style.setProperty('--signal',color);
@@ -193,6 +194,12 @@ html:has(#emy-dialog[open]){overflow:hidden}
    if(g.generic&&g.names.size)line('small','Υπάρχει και δεύτερη ειδοποίηση χωρίς αναφορά φαινομένου.');
    for(const detail of g.details)line('div',detail);
    list.append(card);
+  }
+  const updated=Date.parse(data.updated);
+  if(Number.isFinite(updated)&&now-updated>=3600000){
+   const note=document.createElement('small');
+   note.textContent='Τελευταία ενημέρωση προειδοποιήσεων · '+day(updated)+' · '+time(updated)+'.';
+   list.append(note);
   }
   if(!modal.open&&active.some(a=>a.level>=3&&!seen[a.key]))modal.showModal();
  }
