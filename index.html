@@ -108,31 +108,83 @@
 </style>
 </head>
 <body>
-<section id="emy-alerts" aria-live="polite" hidden></section>
+<style>
+#emy-bar,#emy-dialog button{background:var(--signal);color:#101924;border:0;border-radius:12px;width:100%;font:700 15px/1.35 system-ui;cursor:pointer;min-height:44px;padding:9px}
+#emy-bar{margin-bottom:12px}
+#emy-dialog{box-sizing:border-box;width:min(92vw,420px);max-height:85dvh;margin:auto;padding:20px;background:#102437;color:#f3f8ff;border:1px solid #456177;border-top:5px solid var(--signal);border-radius:20px;box-shadow:0 16px 70px #0008;line-height:1.5}
+#emy-dialog::backdrop{background:#03101dcc}
+#emy-dialog article{margin-bottom:14px;overflow-wrap:anywhere}
+#emy-dialog strong{color:var(--signal)}
+#emy-dialog h3{margin:5px 0;font-size:21px}
+#emy-dialog small{display:block;color:#c0d4e6;margin:8px 0 14px}
+html:has(#emy-dialog[open]){overflow:hidden}
+</style>
+<section id="emy-alerts" aria-live="polite" hidden><button id="emy-bar" aria-haspopup="dialog"></button></section>
+<dialog id="emy-dialog" aria-label="Προειδοποιήσεις ΕΜΥ">
+ <div id="emy-list"></div>
+ <small>Πηγή · ΕΜΥ / EUMETNET MeteoAlarm</small>
+ <form method="dialog"><button autofocus>Έλαβα γνώση</button></form>
+</dialog>
 <script>
 (() => {
  const box=document.getElementById('emy-alerts');
- const fmt=new Intl.DateTimeFormat('el-GR',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Athens'});
- let data=null;
+ const bar=document.getElementById('emy-bar'), modal=document.getElementById('emy-dialog');
+ const list=document.getElementById('emy-list');
+ const colors={2:['Κίτρινη','#ffda58'],3:['Πορτοκαλί','#ffa346'],4:['Κόκκινη','#ff7979']};
+ const format=options=>new Intl.DateTimeFormat('el-GR',{timeZone:'Europe/Athens',...options}).format;
+ const day=format({dateStyle:'long'}),time=format({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ const hazards=[[/thunder|καταιγ/i,'Καταιγίδες'],[/rain|βροχ/i,'Ισχυρές βροχοπτώσεις'],[/wind|άνεμ/i,'Ισχυροί άνεμοι'],[/snow|ice/i,'Χιόνι ή παγετός'],[/heat|high temperature/i,'Υψηλές θερμοκρασίες'],[/cold|low temperature/i,'Χαμηλές θερμοκρασίες'],[/fog/i,'Ομίχλη'],[/flood/i,'Πλημμύρες'],[/coastal/i,'Παράκτια φαινόμενα'],[/fire/i,'Κίνδυνος πυρκαγιάς']];
+ const storage='emy-seen-v1';
+ let data=null, active=[],seen={},timer;
+ try{seen=JSON.parse(localStorage.getItem(storage))||{}}catch{}
+ bar.onclick=()=>modal.showModal();
+ modal.onclose=()=>{
+  for(const a of active)seen[a.key]=a.end;
+  for(const k in seen)if(seen[k]<=Date.now())delete seen[k];
+  try{localStorage.setItem(storage,JSON.stringify(seen))}catch{}
+ };
  function render(){
-  box.replaceChildren(); box.hidden=true;
-  if(!data || Date.now()-Date.parse(data.updated)>3600000) return;
-  for(const a of data.alerts){
-   if(!(Date.parse(a.end)>Date.now()) || !Number.isFinite(Date.parse(a.start))) continue;
-   const colors={2:['Κίτρινη','#e4bc25'],3:['Πορτοκαλί','#ed861f'],4:['Κόκκινη','#d32f2f']};
-   const c=colors[a.level]; if(!c) continue;
-   const card=document.createElement('article');
-   card.style.cssText='background:var(--card);border:2px solid '+c[1]+';border-left-width:8px;border-radius:12px;padding:12px;margin-bottom:12px';
-   function line(tag,t){const n=document.createElement(tag);n.textContent=t;card.append(n);return n;}
-   line('strong','⚠ '+c[0]+' προειδοποίηση ΕΜΥ');
-   line('div',a.title);line('div','Περιοχή: '+a.area);
-   line('div','Από: '+fmt.format(new Date(a.start)));
-   line('div','Έως: '+fmt.format(new Date(a.end)));
-   line('div',Date.parse(a.start)>Date.now()?'Επερχόμενη':'Ενεργή');
-   if(a.description) line('div',a.description);
-   line('small','Πηγή: ΕΜΥ / EUMETNET MeteoAlarm');
-   box.append(card);box.hidden=false;
+  const now=Date.now(), groups=new Map();
+  active=[];
+  clearTimeout(timer);
+  let next=Date.parse(data?.updated)+3600000;
+  if(next>now)for(const a of data.alerts){
+   const start=Date.parse(a.start),end=Date.parse(a.end),level=Number(a.level);
+   if(!(end>now && end>start && colors[level]))continue;
+   next=Math.min(next,end,start>now?start:Infinity);
+   const area=/^(kriti|crete|κρήτη)$/i.test(a.area.trim())?'Κρήτη':a.area;
+   const group=JSON.stringify([level,area,start,end]);
+   const key=JSON.stringify([group,a.id,a.title,a.description]);
+   active.push({key,end,level});
+   if(!groups.has(group))groups.set(group,{level,area,start,end,names:new Set(),details:new Set(),generic:false});
+   const g=groups.get(group);
+   const names=hazards.filter(([re])=>re.test(a.title)).map(([,name])=>name);
+   if(names.length)names.forEach(name=>g.names.add(name));
+   else if(/^(orange|red|yellow)?\s*warning$/i.test(a.title))g.generic=true;
+   else g.names.add(a.title||'Έκτακτα καιρικά φαινόμενα');
+   if(a.description)g.details.add(a.description);
   }
+  box.hidden=!active.length;
+  if(box.hidden){modal.close();return}
+  timer=setTimeout(render,next-now+50);
+  const sorted=[...groups.values()].sort((a,b)=>b.level-a.level||a.start-b.start);
+  const [label,color]=colors[sorted[0].level];
+  for(const el of [bar,modal])el.style.setProperty('--signal',color);
+  bar.textContent='⚠ '+label+' προειδοποίηση ΕΜΥ · Προβολή ›';
+  list.replaceChildren();
+  for(const g of sorted){
+   const card=document.createElement('article');
+   function line(tag,value){const n=document.createElement(tag);n.textContent=value;card.append(n);return n}
+   const [name,tint]=colors[g.level];
+   line('strong','⚠ '+name+' προειδοποίηση ΕΜΥ').style.color=tint;
+   line('h3',[...g.names].join(' · ')||'Έκτακτα καιρικά φαινόμενα');
+   line('div',g.area+' · '+(g.start>now?'Αναμένεται':'Σε ισχύ'));
+   line('div',day(g.start)+' · '+time(g.start)+' – '+(day(g.start)===day(g.end)?'':day(g.end)+' · ')+time(g.end));
+   if(g.generic&&g.names.size)line('small','Υπάρχει και δεύτερη ειδοποίηση χωρίς αναφορά φαινομένου.');
+   for(const detail of g.details)line('div',detail);
+   list.append(card);
+  }
+  if(!modal.open&&active.some(a=>a.level>=3&&!seen[a.key]))modal.showModal();
  }
  async function refresh(){try{const r=await fetch('./alerts.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(!Array.isArray(d.alerts))throw Error();data=d;}catch(e){}render();}
  refresh();setInterval(refresh,900000);setInterval(render,60000);
