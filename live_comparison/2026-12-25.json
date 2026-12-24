@@ -1,0 +1,95 @@
+{
+  "target": "2026-12-25",
+  "captured_at": "2026-12-24T21:39:21.618608+02:00",
+  "source_at": "2026-12-24T19:31:01.130904+00:00",
+  "gfs_init": "2026-12-24T00:00Z",
+  "features": {
+    "local_atmosphereSingleLayer_0.0_pwat_mean": 16.760170936584473,
+    "local_atmosphereSingleLayer_0.0_pwat_min": 15.116832733154297,
+    "local_isobaricInhPa_850.0_t_mean": 278.17972564697266,
+    "local_isobaricInhPa_850.0_t_min": 277.355712890625,
+    "local_isobaricInhPa_850.0_u_mean": 7.099976181983948,
+    "local_isobaricInhPa_850.0_u_min": 5.092170238494873,
+    "local_isobaricInhPa_850.0_v_mean": 2.1098419427871704,
+    "local_isobaricInhPa_850.0_v_min": -0.8073828220367432,
+    "local_isobaricInhPa_700.0_r_mean": 50.22499942779541,
+    "local_isobaricInhPa_700.0_r_min": 20.5
+  },
+  "versions": {
+    "V2": {
+      "tmax": 17.829185635159956,
+      "tmin": 11.380235155456681,
+      "rain": 1.1945968562647098,
+      "gust": 44.965923655329846
+    },
+    "V3": {
+      "tmax": 17.761012128323653,
+      "tmin": 11.153358015432659,
+      "rain": 1.956414249220789,
+      "gust": 44.61103306502782
+    },
+    "V1": {
+      "tmax": 17,
+      "tmin": 12,
+      "rain": 0.4,
+      "gust": 39
+    }
+  },
+  "models": {
+    "ecmwf_ifs025": {
+      "tmax": 16.7,
+      "tmin": 12.1,
+      "rain": 0.9,
+      "wind": 26.6,
+      "gust": 41.0,
+      "dir": 246,
+      "cloud": 19
+    },
+    "gfs_seamless": {
+      "tmax": 17.4,
+      "tmin": 11.4,
+      "rain": 1.1,
+      "wind": 13.6,
+      "gust": 29.9,
+      "dir": 246,
+      "cloud": 39
+    },
+    "icon_seamless": {
+      "tmax": 17.0,
+      "tmin": 14.2,
+      "rain": 0.0,
+      "wind": 27.1,
+      "gust": 43.9,
+      "dir": 248,
+      "cloud": 39
+    },
+    "icon_eu": {
+      "tmax": 17.0,
+      "tmin": 14.2,
+      "rain": 0.0,
+      "wind": 27.1,
+      "gust": 43.9,
+      "dir": 248,
+      "cloud": 39
+    },
+    "meteofrance_seamless": {
+      "tmax": 16.5,
+      "tmin": 11.1,
+      "rain": 0.0,
+      "wind": 25.5,
+      "gust": 42.5,
+      "dir": 240,
+      "cloud": 13
+    },
+    "ukmo_seamless": {
+      "tmax": 18.3,
+      "tmin": 7.1,
+      "rain": 0.1,
+      "wind": 15.1,
+      "gust": 32.8,
+      "dir": 199,
+      "cloud": 15
+    }
+  },
+  "commit": "ff15a6c986996772963916f198f780f760e62219"
+}
