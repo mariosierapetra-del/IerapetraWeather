@@ -1,0 +1,41 @@
+name: Freeze next-day V1 V2 V3
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 12,16,19 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/live-compare.yml', 'live_compare.py']
+permissions:
+  contents: write
+concurrency:
+  group: live-comparison
+  cancel-in-progress: false
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install scikit-learn herbie-data cfgrib eccodes
+      - name: Compute from a single production snapshot
+        run: |
+          git fetch --depth=1 origin +refs/heads/adaptive-weather-v2:refs/remotes/origin/adaptive-weather-v2 +refs/heads/adaptive-weather-v3:refs/remotes/origin/adaptive-weather-v3
+          git show origin/adaptive-weather-v2:ml_dataset.json > ml_dataset.json
+          git show origin/adaptive-weather-v3:terrain_profile.json > terrain_profile.json
+          git show origin/adaptive-weather-v3:climatology.json > climatology.json
+          python live_compare.py
+      - name: Save only comparison data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live_comparison/*.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Freeze next-day forecasts and update paired errors"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
