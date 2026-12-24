@@ -1,9 +1,9 @@
 {
   "tmax": {
-    "samples": 15,
-    "test_days": 7,
-    "v3_mae": 0.5769389182045318,
-    "equal_ensemble_mae": 0.41904761904761856,
+    "samples": 16,
+    "test_days": 8,
+    "v3_mae": 0.5372403268624286,
+    "equal_ensemble_mae": 0.39791666666666625,
     "days": [
       {
         "date": "2026-12-16",
@@ -60,14 +60,22 @@
         "prediction": 18.82366370403602,
         "equal_ensemble": 18.35,
         "rain_probability": null
+      },
+      {
+        "date": "2026-12-23",
+        "regime": "south",
+        "actual": 18.6,
+        "prediction": 18.859350187467708,
+        "equal_ensemble": 18.35,
+        "rain_probability": null
       }
     ]
   },
   "tmin": {
-    "samples": 15,
-    "test_days": 7,
-    "v3_mae": 1.691215602445373,
-    "equal_ensemble_mae": 1.5857142857142854,
+    "samples": 16,
+    "test_days": 8,
+    "v3_mae": 1.703797079156833,
+    "equal_ensemble_mae": 1.7374999999999998,
     "days": [
       {
         "date": "2026-12-16",
@@ -124,14 +132,22 @@
         "prediction": 15.53481668713501,
         "equal_ensemble": 14.733333333333334,
         "rain_probability": null
+      },
+      {
+        "date": "2026-12-23",
+        "regime": "south",
+        "actual": 17.0,
+        "prediction": 15.208132583862946,
+        "equal_ensemble": 14.2,
+        "rain_probability": null
       }
     ]
   },
   "rain": {
-    "samples": 15,
-    "test_days": 7,
-    "v3_mae": 1.8909268607411491,
-    "equal_ensemble_mae": 0.7547619047619047,
+    "samples": 16,
+    "test_days": 8,
+    "v3_mae": 1.740926026903131,
+    "equal_ensemble_mae": 0.7166666666666667,
     "days": [
       {
         "date": "2026-12-16",
@@ -161,9 +177,9 @@
         "date": "2026-12-19",
         "regime": "west",
         "actual": 0.0,
-        "prediction": 3.02658368530041,
+        "prediction": 3.0265836853004107,
         "equal_ensemble": 0.0,
-        "rain_probability": 0.6269949207965018
+        "rain_probability": 0.6269949207965019
       },
       {
         "date": "2026-12-20",
@@ -177,32 +193,40 @@
         "date": "2026-12-21",
         "regime": "south",
         "actual": 0.0,
-        "prediction": 3.1832405743559447,
+        "prediction": 3.1832405743559438,
         "equal_ensemble": 1.4333333333333333,
-        "rain_probability": 0.5636411857553635
+        "rain_probability": 0.5636411857553634
       },
       {
         "date": "2026-12-22",
         "regime": "south",
         "actual": 0.0,
-        "prediction": 2.3404552716468694,
+        "prediction": 2.340455271646869,
         "equal_ensemble": 3.5833333333333335,
         "rain_probability": 0.3874006281755023
+      },
+      {
+        "date": "2026-12-23",
+        "regime": "south",
+        "actual": 0.0,
+        "prediction": 0.6909201900370059,
+        "equal_ensemble": 0.44999999999999996,
+        "rain_probability": 0.12721162066058936
       }
     ],
-    "brier_score": 0.2743195849455996
+    "brier_score": 0.23744290087209877
   },
   "wind_mean": {
-    "samples": 15,
-    "test_days": 7,
-    "v3_mae": 4.585894711768581,
-    "equal_ensemble_mae": 5.392857142857142,
+    "samples": 16,
+    "test_days": 8,
+    "v3_mae": 4.105589151945826,
+    "equal_ensemble_mae": 5.558333333333333,
     "days": [
       {
         "date": "2026-12-16",
         "regime": "north",
         "actual": 28.7,
-        "prediction": 29.536536288860816,
+        "prediction": 29.536536288860813,
         "equal_ensemble": 42.31666666666666,
         "rain_probability": null
       },
@@ -218,7 +242,7 @@
         "date": "2026-12-18",
         "regime": "weak",
         "actual": 7.1,
-        "prediction": 9.241738658421255,
+        "prediction": 9.241738658421253,
         "equal_ensemble": 6.966666666666667,
         "rain_probability": null
       },
@@ -226,7 +250,7 @@
         "date": "2026-12-19",
         "regime": "west",
         "actual": 10.0,
-        "prediction": 13.421517077026262,
+        "prediction": 13.42151707702626,
         "equal_ensemble": 11.35,
         "rain_probability": null
       },
@@ -253,14 +277,22 @@
         "prediction": 22.713468840606552,
         "equal_ensemble": 17.316666666666666,
         "rain_probability": null
+      },
+      {
+        "date": "2026-12-23",
+        "regime": "south",
+        "actual": 18.0,
+        "prediction": 17.25654976681345,
+        "equal_ensemble": 11.283333333333333,
+        "rain_probability": null
       }
     ]
   },
   "gust": {
-    "samples": 15,
-    "test_days": 7,
-    "v3_mae": 11.52590109564456,
-    "equal_ensemble_mae": 7.5809523809523816,
+    "samples": 16,
+    "test_days": 8,
+    "v3_mae": 10.281459222329119,
+    "equal_ensemble_mae": 7.608333333333334,
     "days": [
       {
         "date": "2026-12-16",
@@ -282,7 +314,7 @@
         "date": "2026-12-18",
         "regime": "weak",
         "actual": 27.4,
-        "prediction": 25.694514217190935,
+        "prediction": 25.69451421719094,
         "equal_ensemble": 17.3,
         "rain_probability": null
       },
@@ -316,6 +348,14 @@
         "actual": 46.7,
         "prediction": 54.03010560467031,
         "equal_ensemble": 45.46666666666667,
+        "rain_probability": null
+      },
+      {
+        "date": "2026-12-23",
+        "regime": "south",
+        "actual": 38.6,
+        "prediction": 37.02963389087896,
+        "equal_ensemble": 30.8,
         "rain_probability": null
       }
     ]
