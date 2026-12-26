@@ -1,12 +1,12 @@
 {
-  "time": "2026-12-26T11:50:00+02:00",
+  "time": "2026-12-26T12:20:00+02:00",
   "temp": 15.6,
-  "humidity": 79.0,
-  "wind": 6.4,
-  "direction": "SSW",
+  "humidity": 76.0,
+  "wind": 12.9,
+  "direction": "SW",
   "gust": 24.1,
   "rain": 3.4,
-  "pressure": 1012.8,
+  "pressure": 1012.6,
   "tmax": 15.7,
   "tmin": 10.9
 }
