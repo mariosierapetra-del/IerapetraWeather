@@ -120,6 +120,11 @@ def predict(day,models,features,stamp):
         out["V3"][target]=pred
     return out
 
+def gfs_ready(now):
+    # Allow the local day's 00Z cycle time to publish through forecast hour 42.
+    cycle = datetime.combine(now.astimezone(TZ).date(), datetime.min.time(), tzinfo=ZoneInfo("UTC"))
+    return now.astimezone(ZoneInfo("UTC")) >= cycle + timedelta(hours=6)
+
 def run():
     now=datetime.now(TZ)
     today=now.date()
@@ -128,6 +133,9 @@ def run():
     root.mkdir(exist_ok=True)
     dest=root/(day+".json")
     if not dest.exists():
+        if not gfs_ready(now):
+            print(f"Skipping early run for {day}: waiting until 06 UTC for {today} GFS 00Z")
+            return
         item=load("forecast_history.json")[day][-1]
         issued=datetime.fromisoformat(item["captured_at"])
         if issued.tzinfo is None or not 0 <= (now-issued).total_seconds() < 10800 or item["lead_days"]!=1:
